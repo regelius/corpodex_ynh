@@ -1,0 +1,10 @@
+#!/bin/bash
+source _common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+cdx_validate_context
+cdx_stop
+cdx_configure_units
+ynh_config_change_url_nginx
+cdx_start
+ynh_script_progression 'Corpodex URL changed'

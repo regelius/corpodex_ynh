@@ -1,0 +1,198 @@
+#!/bin/bash
+# Corpodex YunoHost package shared operations. All paths are scoped to this app.
+# The production service runs as the provisioned system user, never root.
+cdx_validate_context() {
+    [[ "$app" == corpodex ]] || ynh_die 'Unexpected application identity'
+    [[ "$domain" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || ynh_die 'Invalid domain'
+    [[ "$path" == / || "$path" =~ ^(/[A-Za-z0-9._~-]+)+$ ]] || ynh_die 'Invalid path'
+    [[ "$path" != *'/../'* && "$path" != *'/./'* && "$path" != */.. && "$path" != */. ]] || ynh_die 'Invalid path segment'
+    for dir in "$install_dir" "$data_dir"; do
+        [[ "$dir" =~ ^/[A-Za-z0-9._/-]+$ && "$dir" != / && "$dir" == "$(realpath -m -- "$dir")" && ! -L "$dir" ]] || ynh_die 'Unsafe application directory'
+        [[ "$dir" != /etc && "$dir" != /home && "$dir" != /var && "$dir" != /usr && "$dir" != /root ]] || ynh_die 'Unsafe application directory'
+    done
+    [[ "${install_dir##*/}" == "$app" && "${data_dir##*/}" == "$app" ]] || ynh_die 'Application directories must be app-specific'
+    [[ "$install_dir" != "$data_dir" && "$install_dir" != "$data_dir/"* && "$data_dir" != "$install_dir/"* ]] || ynh_die 'Data and code directories must be separate'
+    prefix=${path%/}
+    instance="$data_dir/instance"
+    binary="$install_dir/corpodex"
+}
+cdx_as_app() { env -u password -u YNH_APP_ARG_PASSWORD -u recovery_password runuser -u "$app" -- "$@"; }
+cdx_permissions() {
+    # Root-controlled parents stop the service user replacing code or rollback directories.
+    [[ -d "$install_dir" && -d "$data_dir" && ! -L "$install_dir" && ! -L "$data_dir" ]] || ynh_die 'Application directories not provisioned'
+    chown root:"$app" "$install_dir" "$data_dir"
+    chmod 0750 "$install_dir" "$data_dir"
+    if [[ -e "$instance" || -L "$instance" ]]; then
+        [[ -d "$instance" && ! -L "$instance" ]] || ynh_die 'Unsafe instance directory'
+    else
+        install -d -o "$app" -g "$app" -m 0700 "$instance"
+    fi
+    chown "$app:$app" "$instance"; chmod 0700 "$instance"
+}
+cdx_arch() {
+    local a; a=$(dpkg --print-architecture)
+    [[ "$a" == amd64 || "$a" == arm64 ]] || ynh_die 'Unsupported architecture'
+    printf '%s\n' "$a"
+}
+cdx_select_binary() (
+    set -e -o pipefail
+    local assetdir=$1 a stage
+    a=$(cdx_arch)
+    [[ -d "$assetdir" && ! -L "$assetdir" ]] || ynh_die 'Missing binary assets'
+    # SHA list covers both compressed assets. It is generated from verified local builds.
+    cdx_verify_assets "$assetdir"
+    stage=$(mktemp -d "$install_dir/.deploy.XXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    # The archive has exactly one regular member, named corpodex. No arbitrary extraction as root.
+    python3 - "$assetdir/corpodex-linux-$a.tar.gz" "$stage/corpodex" "$a" <<'PY'
+import sys,tarfile,struct,os,shutil
+src,dst,arch=sys.argv[1:]
+with tarfile.open(src,'r:gz') as t:
+    members=t.getmembers()
+    if len(members)!=1 or members[0].name!='corpodex' or not members[0].isfile() or not 1<=members[0].size<=100*1024*1024:
+        raise SystemExit('Invalid application archive')
+    with t.extractfile(members[0]) as inp, open(dst,'xb') as out:
+        head=inp.read(64)
+        if head[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',head,18)[0]!={'amd64':62,'arm64':183}[arch]:
+            raise SystemExit('Wrong executable architecture')
+        out.write(head);shutil.copyfileobj(inp,out)
+        out.flush();os.fsync(out.fileno())
+    os.chmod(dst,0o750)
+PY
+    chown root:"$app" "$stage/corpodex"
+    # Atomic replacement on the same filesystem; no running old code during upgrade.
+    mv -T -- "$stage/corpodex" "$binary"
+)
+cdx_verify_assets() {
+    local src=$1 f
+    for f in SHA256SUMS corpodex-linux-amd64.tar.gz corpodex-linux-arm64.tar.gz; do
+        [[ -f "$src/$f" && ! -L "$src/$f" ]] || ynh_die 'Unsafe asset file'
+    done
+    python3 - "$src/SHA256SUMS" <<'PYTHON'
+import sys,re,pathlib
+lines=pathlib.Path(sys.argv[1]).read_text().splitlines()
+if len(lines)!=2 or set(x.split()[-1] for x in lines if re.fullmatch(r'[0-9a-f]{64}  corpodex-linux-(amd64|arm64)\.tar\.gz',x))!={'corpodex-linux-amd64.tar.gz','corpodex-linux-arm64.tar.gz'}:
+    raise SystemExit('Invalid asset checksum manifest')
+PYTHON
+    (cd "$src"; sha256sum --strict -c SHA256SUMS)
+}
+# Git transport may split large binary assets. Assemble only the exact expected
+# regular files in a private, root-owned temporary directory; verify the complete
+# compressed archives before copying or executing anything. Backups and restores
+# always use the reconstructed original archives, not the transport fragments.
+cdx_install_assets() (
+    set -e -o pipefail
+    local src=$1 f stage=''
+    [[ -d "$src" && ! -L "$src" ]] || ynh_die 'Package assets absent'
+    if [[ -e "$src/parts" || -L "$src/parts" ]]; then
+        [[ -d "$src/parts" && ! -L "$src/parts" ]] || ynh_die 'Unsafe asset parts directory'
+        [[ ! -e "$src/corpodex-linux-amd64.tar.gz" && ! -L "$src/corpodex-linux-amd64.tar.gz" && ! -e "$src/corpodex-linux-arm64.tar.gz" && ! -L "$src/corpodex-linux-arm64.tar.gz" ]] || ynh_die 'Ambiguous asset format'
+        stage=$(mktemp -d "$install_dir/.assets.XXXXXX")
+        trap 'rm -rf -- "$stage"' EXIT
+        python3 - "$src" "$stage" <<'PYTHON'
+import hashlib, os, pathlib, stat, sys
+src, dest = map(pathlib.Path, sys.argv[1:])
+parts = src / 'parts'
+# These constants refer to the unchanged, verified dev.14 release archives.
+layout = {'amd64': (15, 11648604), 'arm64': (14, 10757025)}
+chunk_size = 786432
+expected = {f'{a}-{i:02}.part' for a,(count,_) in layout.items() for i in range(1,count+1)}
+if {p.name for p in parts.iterdir()} != expected:
+    raise SystemExit('Missing or unexpected asset part')
+def read_regular(p, expected_size):
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as f:
+        info = os.fstat(f.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size != expected_size:
+            raise SystemExit('Unsafe or incorrectly sized asset part')
+        data = f.read(expected_size + 1)
+        if len(data) != expected_size:
+            raise SystemExit('Asset part changed during read')
+        return data
+# SHA256SUMS remains the original two-archive manifest.
+manifest = read_regular(src / 'SHA256SUMS', 188)
+(dest / 'SHA256SUMS').write_bytes(manifest)
+for arch,(count,total) in layout.items():
+    with (dest / f'corpodex-linux-{arch}.tar.gz').open('xb') as f:
+        for i in range(1,count+1):
+            size = min(chunk_size, total - (i-1)*chunk_size)
+            if size <= 0:
+                raise SystemExit('Invalid part layout')
+            f.write(read_regular(parts / f'{arch}-{i:02}.part', size))
+        f.flush(); os.fsync(f.fileno())
+PYTHON
+        src=$stage
+    fi
+    cdx_verify_assets "$src"
+    install -d -o root -g "$app" -m 0750 "$install_dir/assets"
+    for f in SHA256SUMS corpodex-linux-amd64.tar.gz corpodex-linux-arm64.tar.gz; do
+        install -o root -g "$app" -m 0640 "$src/$f" "$install_dir/assets/$f"
+    done
+    cdx_select_binary "$install_dir/assets"
+)
+
+cdx_stop() {
+    # Stop socket and service in a single transaction to prevent socket reactivation.
+    systemctl stop "$app.socket" "$app.service"
+}
+cdx_start() {
+    systemctl start "$app.socket" "$app.service"
+    local i status
+    for i in $(seq 1 40); do
+        if systemctl is-active --quiet "$app.service" && [[ -S "/run/$app.sock" ]]; then
+            status=$(curl --silent --max-time 2 --unix-socket "/run/$app.sock" --header "Host: $domain" --output /dev/null --write-out '%{http_code}' "http://localhost$prefix/" || true)
+            if [[ "$status" == 200 ]]; then return 0; fi
+        fi
+        sleep 0.25
+    done
+    ynh_die 'Corpodex service not ready'
+}
+cdx_configure_units() {
+    # The socket helper only supports .service and .mount; use generic template for .socket.
+    ynh_config_add --template=systemd.socket --destination="/etc/systemd/system/$app.socket"
+    ynh_config_add_systemd
+    systemctl daemon-reload
+    systemctl enable "$app.socket" --quiet
+    yunohost service add "$app" --description="Corpodex professional memory"
+}
+cdx_snapshot() (
+    set -e -o pipefail
+    local dest=$1 tmp
+    [[ ! -e "$dest" && ! -L "$dest" ]] || ynh_die 'Snapshot destination already exists'
+    tmp=$(mktemp -d "$data_dir/.snapshot.XXXXXX")
+    trap 'rm -rf -- "$tmp"' EXIT
+    chown "$app:$app" "$tmp"; chmod 0700 "$tmp"
+    cdx_as_app "$binary" -data "$instance" -native-backup "$tmp/native"
+    cdx_as_app "$binary" -verify-native-backup "$tmp/native"
+    # Destination is in administrator-controlled backup workdir or rollback slot.
+    mv -T -- "$tmp/native" "$dest"
+    chown root:root "$dest"; chmod 0700 "$dest"
+)
+cdx_restore_snapshot() (
+    set -e -o pipefail
+    local source=$1 stage previous
+    [[ -d "$source" && ! -L "$source" ]] || ynh_die 'Snapshot missing'
+    # Stage and validate before moving any live data. The parent is root-controlled.
+    stage=$(mktemp -d "$data_dir/.restore.XXXXXX")
+    previous="$stage/previous"
+    trap 'if [[ ! -e "$instance" && -d "$previous" ]]; then mv -T -- "$previous" "$instance"; fi; if [[ -d "$previous" ]]; then chmod 0700 "$stage"; echo "Preserved previous instance: $previous" >&2; else rm -rf -- "$stage"; fi' EXIT
+    chmod 0750 "$stage"; chown root:"$app" "$stage"
+    install -d -o "$app" -g "$app" -m 0700 "$stage/work"
+    # Archive may be a read-only mount. Do not modify it or follow symbolic links.
+    cp -a --no-dereference -- "$source" "$stage/work/source"
+    chown -hR "$app:$app" "$stage/work/source"
+    cdx_as_app "$binary" -verify-native-backup "$stage/work/source"
+    cdx_as_app "$binary" -native-restore "$stage/work/source" -data "$stage/work/restored"
+    cdx_as_app "$binary" -data "$stage/work/restored" -check-instance
+    if [[ -d "$instance" && ! -L "$instance" ]]; then mv -T -- "$instance" "$previous"; elif [[ -e "$instance" || -L "$instance" ]]; then ynh_die 'Unsafe instance'; fi
+    mv -T -- "$stage/work/restored" "$instance"
+    # Previous instance is intentionally retained until caller confirms successful start.
+    if [[ -d "$previous" ]]; then
+        if [[ -z "$(ls -A -- "$previous")" ]]; then rmdir "$previous"; else
+            chown root:root "$previous"; chmod 0700 "$previous"
+            mv -T -- "$previous" "$data_dir/.previous-$(basename "$stage")"
+        fi
+    fi
+)
+# Preserve stopped state for ordinary backup/recovery. Caller decides whether to restart.
+cdx_was_running() { systemctl is-active --quiet "$app.socket" || systemctl is-active --quiet "$app.service"; }

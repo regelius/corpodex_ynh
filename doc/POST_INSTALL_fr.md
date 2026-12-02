@@ -1,0 +1,1 @@
+Corpodex dispose d'un compte propriétaire indépendant ; aucune identité SSO ou LDAP n'est utilisée. L'interface exige les identifiants locaux. Ce paquet de développement n'est pas qualifié pour un déploiement réel.

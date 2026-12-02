@@ -1,0 +1,22 @@
+#!/bin/bash
+# YunoHost includes files generated directly in its backup working directory (as for SQL dumps).
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+cdx_validate_context
+# Snapshot is generated while BOTH socket and service are stopped. It is independent of data_dir exclusions.
+# For ordinary backup restore running state even when snapshot fails; the copied snapshot is immutable.
+was_running=0
+if cdx_was_running; then was_running=1; fi
+resume() { local rc=$?; trap - EXIT; if [[ "$was_running" == 1 ]]; then cdx_start || exit 1; fi; exit "$rc"; }
+trap resume EXIT
+cdx_stop
+cdx_snapshot "$PWD/corpodex-native"
+# Marker differentiates automatic pre-upgrade safety backup from ordinary restore.
+if [[ "${BACKUP_CORE_ONLY:-0}" == 1 ]]; then printf '%s\n' 'upgrade-safety' > "$PWD/corpodex-backup-mode"; else printf '%s\n' 'ordinary' > "$PWD/corpodex-backup-mode"; fi
+chmod 0600 "$PWD/corpodex-backup-mode"
+ynh_backup "$install_dir"
+ynh_backup "/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_backup "/etc/systemd/system/$app.service"
+ynh_backup "/etc/systemd/system/$app.socket"
+ynh_print_info 'Consistent Corpodex snapshot prepared; sessions and transient staging excluded.'

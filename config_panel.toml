@@ -1,0 +1,65 @@
+version = "1.0"
+[main]
+name.en = "Corpodex administration"
+name.fr = "Administration Corpodex"
+[main.diagnostics]
+name.en = "Service and integrity"
+name.fr = "Service et integrite"
+[main.diagnostics.service_status]
+ask.en = "Service status"
+ask.fr = "Etat du service"
+type = "alert"
+style = "info"
+bind = "null"
+[main.diagnostics.build_info]
+ask.en = "Build information"
+ask.fr = "Version et architecture"
+type = "alert"
+style = "info"
+bind = "null"
+[main.diagnostics.limits]
+ask.en = "Current limits: 32 MiB per file, 128 MiB compressed archive. These are development limits."
+ask.fr = "Limites actuelles : 32 Mio par fichier, 128 Mio par archive compressee. Limites de developpement."
+type = "alert"
+style = "info"
+[main.restart]
+name.en = "Service restart"
+name.fr = "Redemarrage du service"
+[main.restart.restart_service]
+ask.en = "Restart Corpodex (active sessions will be revoked)"
+ask.fr = "Redemarrer Corpodex (sessions actives revoquees)"
+type = "button"
+[main.check]
+name.en = "Offline integrity check"
+name.fr = "Controle d'integrite hors ligne"
+[main.check.check_instance]
+ask.en = "Check instance (brief service interruption)"
+ask.fr = "Verifier l'instance (interruption du service)"
+type = "button"
+[main.recovery]
+name.en = "Recover the independent owner account"
+name.fr = "Recuperation du compte proprietaire"
+optional = false
+[main.recovery.recovery_password]
+ask.en = "New owner password (12 characters minimum)"
+ask.fr = "Nouveau mot de passe proprietaire (12 caracteres minimum)"
+type = "password"
+redact = true
+bind = "null"
+[main.recovery.recovery_confirmation]
+ask.en = "Type RECOVER to confirm the reset"
+ask.fr = "Saisir RECOVER pour confirmer la reinitialisation"
+type = "string"
+bind = "null"
+[main.recovery.recovery_reset_totp]
+ask.en = "Also remove TOTP and recovery codes"
+ask.fr = "Supprimer egalement TOTP et codes de secours"
+type = "boolean"
+default = false
+bind = "null"
+[main.recovery.reset_owner]
+ask.en = "Reset owner password and revoke sessions"
+ask.fr = "Reinitialiser le mot de passe et revoquer les sessions"
+type = "button"
+style = "danger"
+enabled = "recovery_confirmation == 'RECOVER' && recovery_password"

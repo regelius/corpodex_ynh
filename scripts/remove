@@ -1,0 +1,16 @@
+#!/bin/bash
+source _common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+# Resources manage removal/purge of install_dir and data_dir. Never remove user data here.
+[[ "$app" == corpodex ]] || ynh_die 'Unexpected application identity'
+if [[ -e "/etc/systemd/system/$app.socket" ]]; then
+    cdx_stop
+    systemctl disable "$app.socket" --quiet
+    ynh_safe_rm "/etc/systemd/system/$app.socket"
+fi
+if yunohost service status "$app" >/dev/null 2>&1; then yunohost service remove "$app"; fi
+ynh_config_remove_systemd
+ynh_config_remove_nginx
+systemctl daemon-reload
+ynh_script_progression 'Corpodex removed; data retained unless YunoHost purge was selected'

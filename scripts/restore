@@ -1,0 +1,28 @@
+#!/bin/bash
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+cdx_validate_context
+# Restore immutable code assets and choose the executable for the current host, including cross-architecture restore.
+ynh_restore "$install_dir"
+cdx_permissions
+cdx_select_binary "$install_dir/assets"
+source_snapshot="$PWD/corpodex-native"
+mode=$(cat "$PWD/corpodex-backup-mode")
+[[ "$mode" == ordinary || "$mode" == upgrade-safety ]] || ynh_die 'Backup marker invalid'
+rollback="$data_dir/.upgrade-rollback"
+# Automatic rollback must use the final stopped snapshot if present; never silently roll back newer writes.
+if [[ "$mode" == upgrade-safety && -d "$rollback" && ! -L "$rollback" ]]; then
+    source_snapshot="$rollback"
+elif [[ "$mode" == upgrade-safety && -f "$instance/corpodex.sqlite" ]]; then
+    # An upgrade did not reach its final snapshot: the retained instance is not replaced by the earlier safety copy.
+    cdx_as_app "$binary" -data "$instance" -check-instance
+    source_snapshot=''
+fi
+if [[ -n "$source_snapshot" ]]; then cdx_restore_snapshot "$source_snapshot"; fi
+# Old data, if present, was preserved under a root-only .previous-* directory.
+cdx_configure_units
+ynh_config_add_nginx
+cdx_start
+if [[ "$source_snapshot" == "$rollback" ]]; then rm -rf -- "$rollback"; fi
+ynh_script_progression 'Corpodex restored'

@@ -1,0 +1,58 @@
+packaging_format = 2
+id = "corpodex"
+name = "Corpodex"
+description.en = "Personal professional relationship memory and recruitment tracking"
+description.fr = "Memoire professionnelle et suivi des relations avec les entreprises"
+version = "0.1.0-dev.14~ynh2"
+maintainers = []
+[upstream]
+license = "AGPL-3.0-only"
+[integration]
+yunohost = ">= 12.1.43"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64"]
+multi_instance = false
+ldap = false
+sso = false
+disk = "150M"
+ram.build = "0M"
+ram.runtime = "256M"
+[install.domain]
+type = "domain"
+[install.path]
+type = "path"
+default = "/corpodex"
+[install.init_main_permission]
+type = "group"
+default = "visitors"
+[install.language]
+type = "select"
+ask.en = "Initial interface language"
+ask.fr = "Langue initiale de l'interface"
+choices = ["fr", "en"]
+default = "fr"
+[install.owner_login]
+type = "string"
+ask.en = "Independent Corpodex owner login"
+ask.fr = "Identifiant du proprietaire Corpodex (independant de YunoHost)"
+default = "owner"
+pattern.regexp = '^[A-Za-z0-9._-]{3,64}$'
+pattern.error = "3 to 64 ASCII letters, numbers, dots, underscores or hyphens"
+[install.password]
+type = "password"
+ask.en = "Corpodex owner password (at least 12 characters)"
+ask.fr = "Mot de passe Corpodex (12 caracteres minimum)"
+[resources.system_user]
+[resources.install_dir]
+owner = "root:rwx"
+group = "__APP__:rx"
+[resources.data_dir]
+owner = "root:rwx"
+group = "__APP__:rx"
+[resources.permissions]
+main.url = "/"
+main.auth_header = false
+main.show_tile = true
+
+[resources.apt]
+packages = "poppler-utils"

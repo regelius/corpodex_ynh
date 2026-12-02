@@ -1,0 +1,34 @@
+[Unit]
+Description=Corpodex
+BindsTo=__APP__.socket
+After=network.target __APP__.socket
+[Service]
+User=__APP__
+Group=__APP__
+UMask=0077
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=__INSTALL_DIR__/corpodex -data __DATA_DIR__/instance -systemd-socket -enable-local-mail -enable-pdf-extraction -origin https://__DOMAIN__ -prefix "__PREFIX__"
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+LimitCORE=0
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA_DIR__/instance
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+Corpodex uses an independent owner account; no YunoHost SSO or LDAP identity is trusted. The web interface requires the local owner credentials. This development package is not qualified for a real deployment.

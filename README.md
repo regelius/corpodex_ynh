@@ -1,4 +1,9 @@
-# Corpodex YunoHost — development package dev.14
+# Corpodex — paquet de recette technique (dev.14~ynh2)
+
+**Recette isolée uniquement, avec données fictives.** Ce paquet utilise exactement le moteur dev.14 validé dans le chantier autonome. La révision de packaging assemble automatiquement les fragments binaires lors de l'installation/mise à jour, vérifie les SHA-256 d'origine et conserve les archives normales dans le répertoire installé pour les sauvegardes/restaurations. Aucun compilateur à installer sur YunoHost. Le dépôt privé n'est pas directement accessible au serveur sans autorisation GitHub appropriée. Ne pas saisir de données réelles ; cycle natif YunoHost et audit intégral non qualifiés.
+
+Sources : https://github.com/regelius/corpodex (commit 2a25074b03426028e03ddec3e2e1e068a397999b).
+
 
 **Paquet de développement non qualifié. Ne pas installer sur un serveur réel.**
 

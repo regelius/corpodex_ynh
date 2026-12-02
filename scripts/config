@@ -1,0 +1,49 @@
+#!/bin/bash
+source _common.sh
+source /usr/share/yunohost/helpers
+ynh_abort_if_errors
+# Settings are provided by the core; use explicit getters for configuration context.
+install_dir=$(ynh_app_setting_get --key=install_dir)
+data_dir=$(ynh_app_setting_get --key=data_dir)
+domain=$(ynh_app_setting_get --key=domain)
+path=$(ynh_app_setting_get --key=path)
+cdx_validate_context
+get__service_status() {
+    if systemctl is-active --quiet "$app.service" && systemctl is-active --quiet "$app.socket"; then
+        printf 'style: success\nask: "Corpodex: service et socket actifs"\n'
+    else
+        printf 'style: warning\nask: "Corpodex: service ou socket inactif"\n'
+    fi
+}
+get__build_info() {
+    local v a
+    v=$(cdx_as_app "$binary" -version)
+    a=$(cdx_arch)
+    printf 'style: info\nask: "Corpodex %s / %s / SQLite local"\n' "$v" "$a"
+}
+run__restart_service() {
+    cdx_stop
+    cdx_start
+}
+run__check_instance() (
+    set -e -o pipefail
+    local running=0
+    if cdx_was_running; then running=1; fi
+    trap 'rc=$?; trap - EXIT; if [[ "$running" == 1 ]]; then cdx_start || exit 1; fi; exit "$rc"' EXIT
+    cdx_stop
+    cdx_as_app "$binary" -data "$instance" -check-instance
+)
+run__reset_owner() (
+    set +x
+    set -e -o pipefail
+    [[ "${recovery_confirmation:-}" == RECOVER ]] || ynh_die 'Explicit confirmation required'
+    [[ ${#recovery_password} -ge 12 ]] || ynh_die 'Password too short'
+    local running=0; local -a opts=()
+    if cdx_was_running; then running=1; fi
+    if [[ "${recovery_reset_totp:-0}" == 1 ]]; then opts+=(-reset-totp); fi
+    trap 'rc=$?; unset recovery_password; trap - EXIT; if [[ "$running" == 1 ]]; then cdx_start || exit 1; fi; exit "$rc"' EXIT
+    cdx_stop
+    printf '%s\n' "$recovery_password" | cdx_as_app "$binary" -data "$instance" -reset-owner-password "${opts[@]}"
+    unset recovery_password
+)
+ynh_app_config_run "$1"

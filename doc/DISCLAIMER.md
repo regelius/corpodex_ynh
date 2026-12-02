@@ -1,0 +1,1 @@
+**Development package only.** Corpodex 0.1.0-dev.14 has not passed the native YunoHost install/upgrade/backup/restore/remove/change_url qualification or the full security and functional acceptance. Do not install on a real server or enter personal data. This package is retained for isolated developer tests.

@@ -1,0 +1,21 @@
+#!/bin/bash
+source _common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+cdx_validate_context
+cdx_stop
+cdx_permissions
+# The automatic safety backup may be older than the last write. Take a final snapshot after stopping.
+# Never overwrite an unresolved previous upgrade snapshot.
+rollback="$data_dir/.upgrade-rollback"
+[[ ! -e "$rollback" && ! -L "$rollback" ]] || ynh_die 'Unresolved previous upgrade snapshot; refusing another upgrade'
+cdx_snapshot "$rollback"
+ynh_script_progression 'Updating Corpodex binaries and validating data...'
+cdx_install_assets ../assets
+cdx_as_app "$binary" -data "$instance" -check-instance
+cdx_configure_units
+ynh_config_add_nginx
+cdx_start
+# YunoHost core owns automatic failure/rollback. This final snapshot is kept until health passes.
+rm -rf -- "$rollback"
+ynh_script_progression 'Corpodex upgraded'

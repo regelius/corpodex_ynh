@@ -1,0 +1,1 @@
+**Paquet de développement uniquement.** Corpodex 0.1.0-dev.14 n'a pas encore passé la qualification native YunoHost, l'audit de sécurité ni la recette fonctionnelle intégrale. Ne pas installer sur un serveur réel et ne pas saisir de données personnelles. Ce paquet sert aux essais isolés de développement.

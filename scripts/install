@@ -1,0 +1,25 @@
+#!/bin/bash
+source _common.sh
+source /usr/share/yunohost/helpers
+set -e -o pipefail
+cdx_validate_context
+cdx_permissions
+ynh_script_progression 'Installing verified Corpodex binaries...'
+cdx_install_assets ../assets
+# Retained data after an unpurged removal must not be reset by a reinstall.
+if [[ -f "$instance/corpodex.sqlite" ]]; then
+    cdx_as_app "$binary" -data "$instance" -check-instance
+    ynh_print_info 'Retained Corpodex data and owner preserved.'
+else
+    [[ -z "$(ls -A -- "$instance")" ]] || ynh_die 'Data directory is not empty; refusing to initialize over it'
+    # Do not put password in arguments, settings or trace. YunoHost marks the password install field sensitive.
+    set +x
+    [[ "$owner_login" =~ ^[A-Za-z0-9._-]{3,64}$ && ${#password} -ge 12 ]] || ynh_die 'Invalid owner credentials'
+    printf '%s\n' "$password" | cdx_as_app "$binary" -data "$instance" -init-owner "$owner_login" -init-language "${language:-fr}"
+    unset password
+fi
+cdx_as_app "$binary" -data "$instance" -check-instance
+cdx_configure_units
+ynh_config_add_nginx
+cdx_start
+ynh_script_progression 'Corpodex installed'
