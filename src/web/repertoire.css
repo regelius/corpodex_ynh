@@ -41,3 +41,5 @@ button.company-card:hover{background:color-mix(in srgb,var(--panel) 88%,var(--ac
 /* Always fit the complete header, including the two production-only controls. */
 .apphead,.headactions,.proto{min-width:0}.headactions{flex-wrap:wrap;max-width:100%}.proto{flex-wrap:wrap;gap:4px}.proto .note{white-space:normal;overflow-wrap:anywhere}.headactions .iconbtn{padding:7px;min-width:32px}
 @media(max-width:600px){.apphead{flex-wrap:wrap;gap:8px}.headactions{margin-left:0;flex:0 0 100%;justify-content:space-between;gap:4px}.headactions .iconbtn{padding:6px;min-width:28px}.appnav{flex:0 0 100%;min-width:0}.proto .note{font-size:10px}.headactions .primary{white-space:normal}}
+
+.source-fields{margin:12px 0}.source-fields .two{align-items:start}.source-fields #source-dependent{min-width:0}.source-fields #inline-recruiter:not(:empty){margin-top:12px;padding:12px;border:1px solid var(--edge);border-radius:8px}.recruiter-fields{margin-bottom:12px}.contact-card .original{white-space:pre-wrap;overflow-wrap:anywhere}

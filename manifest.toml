@@ -3,7 +3,7 @@ id = "corpodex"
 name = "Corpodex"
 description.en = "Personal professional relationship memory and recruitment tracking"
 description.fr = "Memoire professionnelle et suivi des relations avec les entreprises"
-version = "0.2.0~ynh1"
+version = "0.2.1~ynh1"
 maintainers = []
 [upstream]
 license = "AGPL-3.0-only"

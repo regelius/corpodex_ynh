@@ -1,0 +1,23 @@
+OK github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+OK golang.org/x/crypto v0.59.0
+OK github.com/dustin/go-humanize v1.1.0
+OK github.com/mattn/go-isatty v0.0.24
+OK github.com/ncruces/go-strftime v1.1.0
+OK modernc.org/libc v1.80.1
+OK modernc.org/mathutil v1.7.1
+OK modernc.org/memory v1.12.1
+OK modernc.org/sqlite v1.63.0
+OK golang.org/x/sys v0.50.0
+OK github.com/google/uuid v1.6.0
+?   	corpodex/cmd/corpodex	[no test files]
+ok  	corpodex/internal/acquisition	0.009s
+ok  	corpodex/internal/auth	0.003s
+ok  	corpodex/internal/deployment	0.004s
+ok  	corpodex/internal/document	0.101s
+?   	corpodex/internal/driver	[no test files]
+ok  	corpodex/internal/portablecrypt	0.778s
+ok  	corpodex/internal/report	0.008s
+ok  	corpodex/internal/server	1.391s
+ok  	corpodex/internal/store	0.245s
+?   	corpodex/web	[no test files]
+Offline build successful: /mnt/data/corpodex021_bin_final

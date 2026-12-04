@@ -1,9 +1,0 @@
-name: Qualification 0.2.1
-on: workflow_dispatch
-permissions:
-  contents: read
-jobs:
-  preflight:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo 'Qualification manuelle uniquement; aucune publication'

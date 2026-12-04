@@ -31,8 +31,9 @@ func linkSemantics(q querier) (int, error) {
 	}
 	total += n
 	for _, sql := range []string{
-		`SELECT count(*) FROM (SELECT l.id,l.field FROM links l JOIN entities e ON e.id=l.id WHERE l.field IN ('company','contact','offer','app','campaign','event','task','previousTask') OR (l.field='companies' AND e.kind='contacts') GROUP BY l.id,l.field HAVING count(*)>1)`,
+		`SELECT count(*) FROM (SELECT l.id,l.field FROM links l JOIN entities e ON e.id=l.id WHERE l.field IN ('company','contact','offer','app','campaign','event','task','previousTask','sourceRecruiter','sourceCompany') OR (l.field='companies' AND e.kind='contacts') GROUP BY l.id,l.field HAVING count(*)>1)`,
 		`SELECT count(*) FROM links r JOIN links a ON a.id=r.id AND a.field='company' LEFT JOIN links b ON b.id=r.target AND b.field='company' WHERE r.field IN ('offer','app') AND (b.target IS NULL OR a.target<>b.target)`,
+		`SELECT count(*) FROM links l JOIN contacts c ON c.id=l.target WHERE l.field='sourceRecruiter' AND c.recruiterRating=''`,
 		`SELECT count(*) FROM entities e WHERE e.kind IN ('offers','apps') AND NOT EXISTS (SELECT 1 FROM links l WHERE l.id=e.id AND l.field='company')`,
 		`SELECT count(*) FROM links l JOIN merges m ON l.target=m.absorb_id WHERE m.undone=''`,
 		`SELECT count(*) FROM company_relations r JOIN merges m ON (r.src=m.absorb_id OR r.dst=m.absorb_id) WHERE m.undone=''`,

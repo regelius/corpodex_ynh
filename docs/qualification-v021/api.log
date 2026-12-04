@@ -1,0 +1,13 @@
+OK Migration réelle 0.2.0 : snapshot et ancienne source strictement conservés
+OK Sources incomplètes ou inconnues refusées, aucune création orpheline
+OK Internet et nom du site persistants
+OK Validation note et protocole du site
+OK Création contextuelle atomique, y compris si candidature invalide
+OK Cabinet et employeur distincts, coordonnées et note enregistrées
+OK Réutilisation du recruteur et refus du doublon
+OK Modification avec contrôle des révisions
+OK Changement de source efface les liens de provenance devenus inutiles
+OK Client historique sans champ source : provenance préservée
+OK Références protégées, authentification et CSRF
+OK Export/restauration de la provenance et du recruteur, intégrité
+OK Persistance après redémarrage

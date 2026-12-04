@@ -28,8 +28,8 @@ func words(s string) []string { return strings.Fields(s) }
 
 var Specs = map[string]Spec{
 	"companies": {words("name country tradeName siren siret legalForm ape sector address postalCode city employees site pappers linkedin career phone email description notes tag"), words("name country"), words("tags campaigns"), nil},
-	"contacts":  {words("first last linkedin notes tag"), words("last"), words("phones emails tags companies phoneLabels emailLabels"), nil},
-	"offers":    {words("title date collected deadline ref source contract location salary salaryMin salaryMax currency salaryPeriod salaryNature remote workingTime url text publication interest notes tag"), words("title text"), words("tags campaigns"), map[string]string{"company": "companies", "contact": "contacts"}},
+	"contacts":  {words("first last linkedin notes tag recruiterRating"), words("last"), words("phones emails tags companies phoneLabels emailLabels"), nil},
+	"offers":    {words("title date collected deadline ref source contract location salary salaryMin salaryMax currency salaryPeriod salaryNature remote workingTime url text publication interest notes tag sourceKind sourceSite"), words("title text"), words("tags campaigns"), map[string]string{"company": "companies", "contact": "contacts", "sourceRecruiter": "contacts", "sourceCompany": "companies"}},
 	"apps":      {words("title type date status channel salary salaryMin salaryMax salaryCurrency salaryPeriod salaryNature notes tag closed reason feedback proposal proposalMin proposalMax proposalCurrency proposalPeriod proposalNature conditions offerVersion"), words("title type status"), words("tags"), map[string]string{"company": "companies", "offer": "offers", "contact": "contacts", "campaign": "campaigns"}},
 	"events":    {words("title date time type direction place notes automatic milestone tag"), words("title date type"), words("contacts tags campaigns"), map[string]string{"company": "companies", "offer": "offers", "app": "apps", "task": "tasks"}},
 	"tasks":     {words("title date time endTime type priority status reminder recurrence repeatEvery repeatMode repeatAnchor completedDate notes place video tag"), words("title type status"), words("contacts tags"), map[string]string{"company": "companies", "offer": "offers", "app": "apps", "campaign": "campaigns", "previousTask": "tasks"}},
@@ -246,7 +246,14 @@ func read(q querier, k, id string) (Obj, error) {
 	return o, nil
 }
 func decorate(k string, o Obj) {
-	// Additive optional document links preserve the exact legacy representation.
+	// Additive optional fields preserve the exact legacy representation.
+	if k == "offers" || k == "contacts" {
+		for _, f := range []string{"recruiterRating", "sourceKind", "sourceSite", "sourceRecruiter", "sourceCompany"} {
+			if Text(o, f) == "" {
+				delete(o, f)
+			}
+		}
+	}
 	if k == "docs" {
 		for _, f := range []string{"companies", "offers", "apps", "events", "tasks"} {
 			if len(Strings(o[f])) == 0 {

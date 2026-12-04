@@ -6,7 +6,7 @@ import argparse, gzip, hashlib, io, pathlib, os, struct, subprocess, tarfile, te
 p=argparse.ArgumentParser();p.add_argument('--bin-dir',type=pathlib.Path);args=p.parse_args()
 source=pathlib.Path(__file__).resolve().parents[1];root=source.parent;bindir=(args.bin_dir or source/'bin').resolve();assets=root/'assets'
 version=tomllib.loads((root/'manifest.toml').read_text())['version'].split('~ynh')[0]
-assert version=='0.2.0'
+assert version=='0.2.1'
 assert subprocess.check_output([str(bindir/'corpodex-linux-amd64'),'-version'],text=True).strip()==version
 assert not (assets/'parts').exists()
 with tempfile.TemporaryDirectory(prefix='.build-assets-',dir=assets) as work:

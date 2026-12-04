@@ -23,7 +23,7 @@ go list -m -json all > build-info/modules.json
 cp go.mod go.sum build-info/
 node --check web/repertoire.js
 bash scripts/build-target.sh
-[[ $(bin/corpodex-linux-amd64 -version) == 0.2.0 ]]
+[[ $(bin/corpodex-linux-amd64 -version) == 0.2.1 ]]
 for arch in amd64 arm64; do
  file "bin/corpodex-linux-$arch"
  if readelf -l "bin/corpodex-linux-$arch" | grep 'INTERP' > /dev/null; then exit 1; fi
@@ -56,7 +56,7 @@ fi
 old=$(mktemp -d);trap 'rm -rf -- "$old"' EXIT
 tar -xzf fixtures/dev14/corpodex-linux-amd64.tar.gz -C "$old"
 [[ $("$old/corpodex" -version) == '0.1.0-dev.14' ]]
-python3 tests/v011_migration.py "$old/corpodex" 0.2.0
+python3 tests/v011_migration.py "$old/corpodex" 0.2.1
 # Exact 0.1.1 release, retained as migration fixture only.
 old011="$old/v011"
 mkdir -p "$old011"
@@ -74,6 +74,23 @@ PYOLD
 tar -xzf "$old011/old.tar.gz" -C "$old011"
 [[ $("$old011/corpodex" -version) == 0.1.1 ]]
 CORPODEX_OLD_BIN="$old011/corpodex" python3 tests/repertoire_api.py
+# Exact 0.2.0 release fixture, rebuilt from the prior immutable package commit.
+old020="$old/v020"
+mkdir -p "$old020"
+python3 - "$old020" <<'PY020'
+import pathlib,urllib.request,hashlib,sys
+p=pathlib.Path(sys.argv[1])/'old.tar.gz'
+root='https://raw.githubusercontent.com/regelius/corpodex_ynh/8d699ae4b80185db5a81ae4bba430afb4f983aa6/assets/parts/'
+with p.open('xb') as out:
+ for i in range(1,6):
+  with urllib.request.urlopen(root+f'amd64-{i:02}.part',timeout=60) as f: b=f.read(2400001)
+  assert len(b)==min(2400000,11705965-(i-1)*2400000)
+  out.write(b)
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='7ca8ac38fc00d1dfb2b27e4ff006034d2cfa00d3ee096e22ed013ac5aed17056'
+PY020
+tar -xzf "$old020/old.tar.gz" -C "$old020"
+[[ $("$old020/corpodex" -version) == 0.2.0 ]]
+CORPODEX_OLD_020_BIN="$old020/corpodex" python3 tests/recruiters_api.py
 python3 tests/repertoire_browser.py
 if [[ -d ../assets/parts ]]; then
  [[ "${GITHUB_ACTIONS:-}" == true ]] || { echo 'Disposable CI checkout required' >&2; exit 2; }

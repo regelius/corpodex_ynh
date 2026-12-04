@@ -1,3 +1,3 @@
-# Instantané source unifié 0.2.0 — 4 décembre 2026
+# Corpodex 0.2.1~ynh1
 
-Base autonome 0.1.1~ynh1 SHA-256 `ba25e6622ad80cf95ace2d63e85ebfb1b09d8b8093e3747efa1a80ec1ea9dbbf`. Refonte V5 adaptée au moteur réel, aucune donnée fictive dans l'interface distribuée. Binaires statiques AMD64/ARM64 reconstruits avec Go 1.27.4 et les onze dépendances hors ligne vérifiées. Les archives de distribution sont identifiées dans `assets/SHA256SUMS` ; les fragments Git reconstituent exactement ces archives. Les entrées autonomes restent dans le paquet hors ligne. Recette et limites : `docs/qualification-v020/` et recueil PDF. Aucun déploiement sur le serveur utilisateur effectué.
+Répertoire V5 : source d'annonce facultative et registre des recruteurs. Les binaires Linux AMD64 et ARM64 correspondent aux sources du même commit. Le paquet n'est considéré publiable qu'après contrôle des archives, compilation et tests de qualification.

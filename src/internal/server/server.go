@@ -30,7 +30,7 @@ import (
 	"time"
 )
 
-const Version = "0.2.0"
+const Version = "0.2.1"
 
 type session struct {
 	CSRF, ID, Pending, RestoreWord string
@@ -300,7 +300,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			return
 		}
-	case "repertoire/offer", "repertoire/apply", "repertoire/status", "repertoire/exchange":
+	case "repertoire/offer", "repertoire/apply", "repertoire/status", "repertoire/exchange", "repertoire/recruiter":
 		if r.Method == "POST" {
 			o, e := readJSON(w, r)
 			if e == nil {

@@ -1,17 +1,15 @@
-# Corpodex 0.2.0 — Répertoire
+# Corpodex 0.2.1 — Sources et recruteurs
 
-**Version compilée `0.2.0~ynh1`, pour recette YunoHost.** Répertoire V5 validé : accueil, annonces, sociétés, chronologie. L'annonce devient le dossier central, avec cinq champs et création automatique de la société, de la candidature et des liens. Notes mises en forme, tags libres, documents, thème côté serveur.
+Répertoire des annonces, sociétés, recruteurs et échanges. La version 0.2.1 ajoute une source facultative à chaque annonce : Internet (nom du site), téléphone - recruteur (contact existant ou créé dans le formulaire), téléphone - entreprise (société du répertoire). Les recruteurs partagent le modèle des contacts et sociétés ; leur notation facultative va de 1 à 5.
 
 ## Installation / mise à jour
 
-Dépôt : https://github.com/regelius/corpodex_ynh. Le paquet natif YunoHost (format 2, YunoHost >= 12.1.43) fournit les binaires statiques AMD64 et ARM64, sans compilation sur le serveur. Le dépôt transporte les archives en fragments vérifiés avant installation. L'archive autonome séparée contient les tarballs non fragmentés, sources et entrées hors ligne. Sauvegarder l'instance avant mise à jour. Pas de désinstallation nécessaire.
+Dépôt unique : https://github.com/regelius/corpodex_ynh. Paquet YunoHost format 2, YunoHost >= 12.1.43, AMD64 / ARM64. Les archives binaires statiques et leurs SHA-256 sont intégrées à la version qualifiée. Le dépôt peut les transporter en fragments contigus vérifiés automatiquement ; les archives autonomes restent complètes. Aucune compilation sur le serveur. Sauvegarder avant mise à jour ; aucune désinstallation nécessaire.
 
-L'authentification locale indépendante, la base SQLite, le stockage documentaire, les sauvegardes et le contrôle de révisions sont conservés. Une migration additive crée le champ Pappers, sans réécriture des versions historiques. Les outils avancés (`?legacy=1`) conservent les fonctionnalités précédentes, notamment sécurité, sauvegardes, archives et données historiques non rattachées à une annonce. Ils ne constituent plus l'interface d'accueil.
+Le schéma 5 reçoit des colonnes facultatives et des relations distinctes de l'employeur. Les fiches historiques, l'authentification locale, le stockage et les outils avancés (`?legacy=1`) sont conservés. Les anciens champs libres de provenance ne sont pas effacés.
 
 ## Qualification
 
-Voir `docs/Corpodex_v0.2.0_Recueil_developpement.pdf` et `docs/qualification-v020/`. Go 1.27.4, onze modules vérifiés, compilation hors ligne, tests unitaires et vet, tests API, migration 0.1.1, essais navigateur via pont HTTP réel, tests TLS et hooks YunoHost émulés. ARM64 compilé et contrôlé structurellement, pas exécuté nativement. Pas de qualification native YunoHost ni d'audit complet. Données fictives recommandées pour la première recette.
-
-CI indépendante : `.github/workflows/qualification.yml`. Radar et nouvelle refonte de la chronologie globale ne font pas partie de cette version.
+Voir le recueil de développement et les résultats GitHub Actions. ARM64 est compilé et contrôlé structurellement ; la recette native YunoHost et l'audit de sécurité complet restent des étapes distinctes.
 
 Licence AGPL-3.0-only.

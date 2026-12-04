@@ -10,7 +10,7 @@ import (
 
 // All compound actions either commit together or leave the database unchanged.
 func (s *Store) Repertoire(action string, in Obj) (Obj, error) {
-	fields, ok := map[string]string{"offer": "id rev company title date applied text app appRev", "apply": "offer offerRev app appRev applied", "status": "offer offerRev app appRev status note", "exchange": "offer offerRev app appRev id kind eventRev type date time planned contact email phone note"}[action]
+	fields, ok := map[string]string{"offer": "id rev company title date applied text app appRev sourceKind sourceSite sourceRecruiter sourceCompany recruiterCompany recruiterWebsite recruiterLast recruiterFirst recruiterPhone recruiterMail recruiterNotes recruiterRating", "recruiter": "id rev recruiterCompany recruiterWebsite recruiterLast recruiterFirst recruiterPhone recruiterMail recruiterNotes recruiterRating", "apply": "offer offerRev app appRev applied", "status": "offer offerRev app appRev status note", "exchange": "offer offerRev app appRev id kind eventRev type date time planned contact email phone note"}[action]
 	if !ok {
 		return nil, ErrMissing
 	}
@@ -35,6 +35,8 @@ func (s *Store) Repertoire(action string, in Obj) (Obj, error) {
 	switch action {
 	case "offer":
 		o, e = rpOffer(tx, in)
+	case "recruiter":
+		o, e = rpRecruiter(tx, in)
 	case "apply", "status":
 		o, e = rpAction(tx, action, in)
 	case "exchange":
@@ -206,6 +208,11 @@ func rpOffer(tx *sql.Tx, in Obj) (Obj, error) {
 		p["interest"] = "À étudier"
 		p["collected"], e = rpToday(tx)
 		if e != nil {
+			return nil, e
+		}
+	}
+	if _, ok := in["sourceKind"]; ok {
+		if e = rpSource(tx, in, p); e != nil {
 			return nil, e
 		}
 	}

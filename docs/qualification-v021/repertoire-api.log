@@ -1,0 +1,12 @@
+OK Création transactionnelle : date invalide, aucune société ni annonce orpheline
+OK Une seule saisie crée société, annonce, candidature et événement de gestion
+OK Société réutilisée sans doublon et annonce sans candidature possible
+OK Entretien réel : création du contact, rattachements et statut automatiques
+OK Révision obsolète refusée sans double création
+OK Entretien prévu enregistré comme tâche, interlocuteur réutilisé
+OK Rendez-vous transformé atomiquement en échange réalisé
+OK 1200 tags sans plafond numérique, champs société et notes persistants
+OK Clôture et note de suivi persistantes
+OK Nouvelles routes soumises à session et CSRF
+OK Export et restauration des nouveaux champs, tags, échanges et versions
+OK Persistance réelle après redémarrage

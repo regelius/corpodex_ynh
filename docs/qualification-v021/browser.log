@@ -1,0 +1,11 @@
+OK Nouvelle interface par défaut, authentification réelle via pont HTTP
+OK Formulaire avec source facultative, création serveur et dossier affiché
+OK Source Internet modifiable dans le dossier
+OK Création contextuelle sans perte de la saisie
+OK Registre, notation et accès au dossier transmis
+OK Candidature et échange rattaché : chronologie réelle
+OK Fiche société et tags réellement enregistrés
+OK Notes mises en forme et sauvegardées côté serveur
+OK Thème synchronisé après rechargement
+OK Document importé via API atomique
+OK 8 résolutions : accueil et répertoire, sans débordement horizontal ni erreur JS

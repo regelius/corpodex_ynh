@@ -13,7 +13,8 @@ import (
 // recurrence metadata. Defaults do not invent facts for legacy records.
 var schema4Fields = map[string][]string{
 	"companies": {"pappers"},
-	"offers":    {"salaryNature"},
+	"offers":    {"salaryNature", "sourceKind", "sourceSite"},
+	"contacts":  {"recruiterRating"},
 	"apps":      {"salaryMin", "salaryMax", "salaryCurrency", "salaryPeriod", "salaryNature", "proposalMin", "proposalMax", "proposalCurrency", "proposalPeriod", "proposalNature"},
 	"events":    {"milestone"},
 	"tasks":     {"repeatEvery", "repeatMode", "repeatAnchor", "completedDate"},
@@ -110,7 +111,14 @@ func validBusiness(k string, o Obj) error {
 	case "events":
 		return validMilestone(o)
 	case "offers":
+		if e := validOfferSource(o); e != nil {
+			return e
+		}
 		return validMoney(o, "salary")
+	case "contacts":
+		if r := Text(o, "recruiterRating"); r != "" && !oneOf(r, "0", "1", "2", "3", "4", "5") {
+			return errors.New("note du recruteur invalide")
+		}
 	case "apps":
 		if e := validMoney(o, "salary"); e != nil {
 			return e
@@ -245,6 +253,21 @@ func nextDate(base, anchor time.Time, unit string, every int) time.Time {
 func prepareBusiness(tx *sql.Tx, k string, old, o Obj, fresh bool) error {
 	if e := validBusiness(k, o); e != nil {
 		return e
+	}
+	if k == "offers" && Text(o, "sourceRecruiter") != "" {
+		p, e := read(tx, "contacts", Text(o, "sourceRecruiter"))
+		if e != nil || Text(p, "recruiterRating") == "" {
+			return errors.New("recruteur inconnu")
+		}
+	}
+	if k == "contacts" && Text(old, "recruiterRating") != "" && Text(o, "recruiterRating") == "" {
+		var n int
+		if e := tx.QueryRow("SELECT count(*) FROM links WHERE field='sourceRecruiter' AND target=?", Text(old, "id")).Scan(&n); e != nil {
+			return e
+		}
+		if n != 0 {
+			return errors.New("recruteur encore référencé")
+		}
 	}
 	if k == "events" {
 		if Text(o, "automatic") == "true" || oneOf(Text(o, "type"), "Candidature créée", "Statut de candidature", "Action terminée", "Version d’annonce") {

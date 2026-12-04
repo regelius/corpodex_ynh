@@ -193,6 +193,16 @@ func checkRecord(k string, o Obj) error {
 			}
 		}
 	}
+	if k == "offers" {
+		if e := validOfferSource(o); e != nil {
+			return e
+		}
+	}
+	if k == "contacts" {
+		if e := validBusiness(k, o); e != nil {
+			return e
+		}
+	}
 	if k == "events" {
 		if e := validMilestone(o); e != nil {
 			return e

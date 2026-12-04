@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory(prefix='cdx-rp-') as td:
   if old:
    new=api.BIN;api.BIN=pathlib.Path(old);p=start(data,19052);c=Client(19052);c.login();assert c.req('session')['version']=='0.1.1'
    co=c.req('companies','POST',{'name':'Société historique','notes':'Ancienne note','tags':['Ancien']});of=c.req('offers','POST',{'title':'Ancienne annonce','company':co['id'],'text':'Texte original'});c.req('apps','POST',{'title':of['title'],'company':co['id'],'offer':of['id'],'date':now,'type':'Réponse à une annonce','status':'Envoyée'});baseline=c.req('snapshot');stop(p);p=None;api.BIN=new
-  p=start(data,19052,initialize=not old);c=Client(19052);c.login();assert c.req('session')['version']=='0.2.0'
+  p=start(data,19052,initialize=not old);c=Client(19052);c.login();assert c.req('session')['version']=='0.2.1'
   if baseline is not None:assert c.req('snapshot')==baseline;ok('Migration réelle 0.1.1 : fiches, relations, versions et notes historiques conservées')
   before=c.req('snapshot');new={'title':'DAF','company':'Société de recette','date':now,'applied':now,'text':'Annonce complète\nTexte préservé'}
   c.req('repertoire/offer','POST',dict(new,company='Ne doit pas rester',applied=future),status=400);assert c.req('snapshot')==before;ok('Création transactionnelle : date invalide, aucune société ni annonce orpheline')

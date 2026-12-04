@@ -1,8 +1,8 @@
-name: Qualification des binaires Corpodex 0.2.0
+name: Qualification des binaires Corpodex 0.2.1
 on:
   workflow_dispatch:
   push:
-    branches: ['release/v0.2.0']
+    branches: ['main', 'release/v0.2.1']
 permissions:
   contents: read
 jobs:
@@ -53,13 +53,13 @@ jobs:
       - name: Resultats et paquet candidat
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: corpodex-v0.2.0-a-qualifier
+          name: corpodex-v0.2.1-a-qualifier
           path: |
             dist/
             src/build-info/
             src/bin/*.modules.txt
             src/docs/evidence/v011/
-            docs/qualification-v020/
+            docs/qualification-v021/
             qualification.log
           if-no-files-found: error
           retention-days: 30

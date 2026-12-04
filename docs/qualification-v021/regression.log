@@ -1,0 +1,212 @@
+Opération propriétaire effectuée.
+OK D168 accès anonyme refusé
+OK D167 mauvais mot de passe refusé
+OK D167 connexion propriétaire
+OK D172 CSRF et origine refusés
+OK D07 base initiale vide
+OK D09 création entreprise / UUID
+OK D16/D17 coordonnées multiples
+OK D18 plusieurs entreprises refusées
+OK D27/D32 candidature associée et version
+OK D38/D40 événement relationnel
+OK D38 rattachement obligatoire
+OK D136 conflit de révision
+OK D128 historique des révisions
+OK D126 dépendances bloquent corbeille
+OK D124 archive sans cascade/restauration
+OK D97 index FTS5 insensible aux accents
+OK D66/D69 tâche et échéance
+OK D85/D88/D93 fichier réel, empreinte, version ancienne
+OK D149 persistance et conflit des préférences
+OK D132 contrôle SQLite
+OK D123 export intégral non chiffré, manifeste et versions documentaires
+OK D170 révocation session actuelle
+TOTAL 22 contrôles passés (partiels, pas validation complète des décisions)
+OK Liste des sessions distinctes
+OK Récupération refusée si service actif
+OK Activation TOTP prouvée, dix codes, révocation des autres sessions
+OK Mot de passe seul refusé après activation
+OK Code TOTP valide puis rejeu refusé
+OK Code de récupération consommé une seule fois
+OK Révocation individuelle
+OK Désactivation TOTP confirmée et révocation
+OK Six destinations/protocoles interdits refusés par API
+OK Historique des révisions documentaires complété
+OK Historique de l’archivage conservé
+OK Intégrité de deux blobs et des références
+OK Fichier altéré/manquant détecté ; export altéré refusé
+OK Orphelin signalé sans suppression et index reconstructible
+OK Export ZIP et enveloppe chiffrée réelle
+OK Déchiffrement indépendant en ZIP standard
+OK Confirmation aléatoire obligatoire
+OK ZIP invalide refusé sans écritures
+OK Traversée de répertoire refusée
+OK Empreinte de données falsifiée refusée
+OK Relation falsifiée même avec manifeste recalculé refusée transactionnellement
+OK Mot de passe archive erroné refusé
+OK Archive chiffrée altérée refusée
+OK Restauration complète des sept entités (dont création automatique), IDs, relations, versions, fichiers et préférences ; non-écrasement
+OK Propriétaire destination conservé, compte source non transféré
+OK Récupération administrateur hors ligne, anciennes sessions et mot de passe invalidés, données préservées
+TOTAL 26 contrôles dev.2 réels (partiels)
+OK Type de fichier contrôlé ; faux PDF et exécutable rejetés sans modifier la révision
+OK Rappel généré sur le serveur sans session navigateur après redémarrage
+OK Lecture et report du rappel indépendants du statut et de la date de la tâche
+OK Restauration du rappel et de son report dans le ZIP format 6
+OK Achèvement rend le rappel obsolète, sans duplicata
+OK Référence corrompue détectée au démarrage ; écritures métier refusées
+OK Reprise des écritures après correction hors ligne et contrôle au redémarrage
+OK Réaffectation d’un contact sans réécriture de l’entreprise historique
+OK Doublons indicatifs par SIREN, aucune fusion automatique
+OK Relations dirigées explicites, boucle refusée
+OK Transmission déclarée de la version 1, version 2 courante distincte et événement automatique
+OK Version inexistante, suppression et altération de transmission refusées
+OK Fusion sans choix explicite ou avec révision obsolète refusée sans changement
+OK Fusion transactionnelle : liens transférés, notes réunies, versions et identifiants conservés, relation dupliquée et boucle éliminées
+OK Fiche absorbée protégée contre modification, réactivation et nouveaux liens
+OK Portabilité v6 inclut relations, versions transmises et journal de fusion
+OK Archive v4 à transmission invalide refusée sans restauration partielle
+OK Restauration v4 puis annulation réelle de la fusion dans une autre instance
+OK Annulation ciblée restitue les relations et fiches sans effacer l’historique
+OK Fusion de contacts : rattachement explicite, coordonnées dédupliquées, événement unique
+OK Annulation bloquée après une nouvelle dépendance
+OK Annulation bloquée après modification d’un élément transféré
+OK Rattachement incompatible avec une annonce et son historique refusé
+OK Lien de mauvais type détecté malgré des clés étrangères valides ; protection et reprise
+OK Nouvelles routes privées et intégrité finale
+OK Statistiques privées et dénominateur nul non calculable
+OK Rattachement direct entreprise/campagne et objectifs
+OK Rémunérations : bornes contrôlées et données incomplètes conservées
+OK Créations automatiques, brouillon et envoi non daté exclus
+OK Statut Entretiens ne crée aucun entretien réel ; proposition et acceptation distinctes
+OK Jalons réels dédupliqués par candidature, première date, médiane, chronologie incohérente exclue
+OK Événements de gestion protégés, jalons sans candidature refusés
+OK Réouverture : historique des étapes conservé et candidature comptée une seule fois
+OK Filtres de cohorte cumulatifs, comparaisons et accès aux identifiants sources
+OK Inclusion explicite des archives, sans double comptage
+OK Rémunérations séparées par devise, période, nature et bornes
+OK Récurrence mensuelle fixe, fin de mois bissextile et événement de gestion
+OK Ancre de fin de mois préservée après février
+OK Réouverture puis achèvement : aucun doublon de récurrence
+OK Récurrence après achèvement et conversion facultative, atomique, en échange réel
+OK Récurrences invalides et falsification de la filiation refusées/neutralisées
+OK ZIP v6 aller-retour : récurrences, jalons, statistiques identiques
+OK Cycle de récurrences importé refusé sans écritures partielles
+OK Redémarrage et persistance complète du schéma 5
+OK Aperçu de version privé
+OK Deux versions immuables indexées par le moteur de tâches
+OK Recherche sans accents, résultat dédupliqué et accès exact à la version ancienne
+OK Paramètres validés, transport local désactivé : aucun e-mail émis
+OK Portabilité : réautorisation e-mail obligatoire dans une nouvelle instance
+OK Index documentaire reconstruit automatiquement après restauration
+OK Reconstruction explicite du texte dérivé
+OK Pas d’extraction PDF non isolée
+OK Document dans la corbeille exclu de la recherche
+OK Sauvegarde technique refusee si service actif
+OK Snapshot SQLite et deux versions physiques verifies par manifeste
+OK Sauvegarde sans ecrasement ni copie dans sa propre source
+OK Restauration technique : proprietaire, documents, donnees, preferences conserves, sessions neuves
+OK Restauration refusee sur instance existante
+OK Alteration detectee avant toute restauration
+OK Fichier non declare refuse
+OK Chemin dangereux refuse dans le manifeste
+OK Lien symbolique refuse meme si le contenu cible est identique
+OK Source documentaire endommagee : aucune sauvegarde declaree valide
+OK Transport de production refuse sans binaire cible et socket systemd valide
+OK Exports prives et CSRF
+OK PDF lisible par Poppler, selection et accents preserves
+OK XLSX valide, formule potentielle conservee comme texte, selection exacte
+OK Revision obsolete et doublon refuses
+OK ZIP fiche autonome : portee, versions, fichiers, transmission, manifeste et HTML neutralise
+OK Fiche PDF lisible
+OK Fiche contact : historique propre sans copie de la fiche entreprise
+OK Fiche chiffrable, decryptage et manifeste verifies
+OK Refus export de fichier original altere
+Opération propriétaire effectuée.
+OK Target Unix socket, HTTPS origin, prefix, cookies and authorization
+nginx: the configuration file /tmp/cdx-pkg-0_30g_19/nginx.conf syntax is ok
+nginx: configuration file /tmp/cdx-pkg-0_30g_19/nginx.conf test is successful
+OK Nginx et systemd : syntaxe des modeles /, pas de lancement
+nginx: the configuration file /tmp/cdx-pkg-0_30g_19/nginx.conf syntax is ok
+nginx: configuration file /tmp/cdx-pkg-0_30g_19/nginx.conf test is successful
+OK Nginx et systemd : syntaxe des modeles /corpodex, pas de lancement
+OK Nginx TLS / : origine, hote, cookies, ressources, session, CSP et CSRF
+OK Nginx TLS / : flux SSE reel sans buffering et mise a jour SQLite
+OK Nginx TLS / : deconnexion et acces au flux refuse
+OK Nginx TLS /corpodex : origine, hote, cookies, ressources, session, CSP et CSRF
+OK Nginx TLS /corpodex : flux SSE reel sans buffering et mise a jour SQLite
+OK Nginx TLS /corpodex : deconnexion et acces au flux refuse
+OK Recherche avancee privee
+OK Accents, relations directes, exclusion corbeille et archives par defaut
+OK Phrase exacte, OU entre valeurs et ET entre facettes, dates et archives
+OK Revision historique exacte et numero de telephone normalise
+OK Contenu documentaire actuel/historique, filtre et version de fichier exacte
+OK Syntaxes invalides refusees, saisie litterale
+OK Criteres serveur et reconstruction index des revisions
+OK Restauration ZIP : reconstruction des revisions et criteres preserves
+OK Referentiels valides, langue et refus de couleurs injectees
+OK Fusion transactionnelle des etiquettes, versions anciennes intactes
+OK Brouillons persistants, CAS entre sessions et sauvegarde du bureau independante
+OK Champ secret refuse et revision de fiche obsolete non ecrasee
+OK Faute simple indicative, phrase exacte non elargie
+OK Version ancienne annonce choisie, lien exact preserve apres envoi
+OK Restauration documentaire comme nouvelle version, originaux intacts
+OK Purge sur corbeille uniquement, code lie a la fiche et non rejouable
+OK Purge bloquee par relation uniquement historique
+OK Snapshot groupe coherent avec fiches individuelles
+OK Restauration integrale des brouillons et referentiels, effacement CAS
+OK Integrite relationnelle apres operations sensibles
+OK JSON duplique, revision fractionnaire, valeur multitypee et statut composite refuses
+OK Reconnexion meme navigateur : session anterieure revoquee
+OK Trois flux SSE simultanes par session, quatrieme refuse
+OK Notification SSE apres changement de profil
+OK Vues nommees validees, options et coordonnees invalides refusees
+OK Libelles lies a la coordonnee exacte, historique intact, anciennes requetes compatibles
+OK Seuils descriptifs d inactivite valides
+OK Restauration des vues, positions et libelles nommes
+OK Limitation des connexions anonymes independante de la reauthentification proprietaire
+OK Workspace: contexte, widgets, apparence, formats et modules dans le profil serveur partagé
+OK Conflit de révision entre deux sessions
+OK Validation des réglages et refus des valeurs malformées
+OK Création atomique de la fiche et du fichier avec première version cohérente
+OK Aucun document vide ou blob orphelin après quatre refus
+OK Remplacement avec révision périmée refusé sans changement
+OK Remplacement atomique : anciennes versions documentaires inchangées
+OK Déduplication physique et métriques de stockage vérifiées
+OK La limite configurable protège aussi l’ancienne route de versionnement
+OK Erreur SQL injectee : nettoyage des nouveaux blobs sur les deux routes, blobs references preserves
+OK Archive portable v6 conserve profils, versions et contenus
+OK Réinitialisation de présentation : données et fichiers inchangés
+OK Intégrité SQLite et documentaire après les essais
+OK Fusion : revisions fractionnaires, textuelles, absentes ou perimees refusees sans mutation
+OK Statuts composites des actions refuses en creation et modification
+OK Report de rappel : minutes entieres dans les bornes, aucune modification du statut
+OK Invalid initial language rejected before database creation
+OK English login and profile initialized together; duplicate owner cannot change language
+OK Language preference follows owner across unauthenticated login pages
+OK Session ceiling enforced without blocking replacement of current session
+OK Wallpaper valid and server stored; external image refused
+OK ZIP v6 with divergent current version refused atomically
+OK ZIP v6 with missing current version refused atomically
+OK Valid archive retains records, document and wallpaper
+OK Office: session and exact integer revision required
+OK Word: titles, emphasis, table and inert literal markup
+OK Excel: sheet order, shared strings, sparse cells and cached formula values only
+OK PowerPoint: declared slide order, previous version and original preserved
+OK XML directives fail closed; prior previews still available
+OK Other file types cannot enter Office parser
+OK Content hash verified before structural preview
+OK Office preview is read-only and database remains intact
+OK Distinct company tags and explicit missing group; no double count within a tag
+OK Current relations and first/last actual interactions; personal note excluded
+OK Monthly additions, cumulative counts and exact source IDs respect filters
+dbstat available: True
+OK Allocated SQLite pages classified once; breakdown totals reconcile
+OK New diagnostic and archive endpoints require authentication
+OK Stale or duplicate archive selection rolls back the complete transaction
+OK Atomic mixed archive/trash restore preserves historical revisions
+OK Journal date boundaries include fractional midnight, exact filtering and keyset pagination
+OK Invalid journal filters and cursors rejected
+OK Validated module defaults and retention scheduling persist independently
+OK Actual read-only integrity scan completes with current revision and inventory counts
+OK Read-only diagnostic detects corrupted original without modifying bytes
