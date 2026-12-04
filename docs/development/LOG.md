@@ -11,3 +11,4 @@
 | 2026-12-05 | `ARCHITECTURE.md`, `INDEX.md` | Publication du référentiel architectural validé, décrivant le socle technique existant ; actualisation de l'index. |
 | 2026-12-05 | `SECURITY.md`, `DECISIONS.md`, `INDEX.md` | Publication du référentiel de sécurité validé ; historisation de D228 (audit exhaustif et contrôles proportionnés) et actualisation de l'index. |
 | 2026-12-05 | `BACKLOG.md`, `DECISIONS.md`, `SPECIFICATIONS.md`, `INDEX.md` | Publication du backlog validé ; D229 : suppression de Chronos, Constellation, Agenda et Campagnes ; D230 : conservation des Statistiques ; actualisation des spécifications et de l'index. Aucun changement applicatif. |
+| 2026-12-05 | `ROADMAP.md`, `INDEX.md` | Publication de la feuille de route validée vers la v1.0.0 : simplification, consolidation fonctionnelle, qualification et première version stable. |
