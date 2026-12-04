@@ -23,7 +23,7 @@ Les documents suivants se trouvent dans `docs/development/`, à l'exception d'`A
 | [INDEX.md](INDEX.md) | Index documentaire | Validé |
 | [VISION.md](VISION.md) | Objectifs et philosophie | Validé |
 | [DECISIONS.md](DECISIONS.md) | Historique des décisions | Validé |
-| `SPECIFICATIONS.md` | Cahier des charges vivant | À créer |
+| [SPECIFICATIONS.md](SPECIFICATIONS.md) | Cahier des charges vivant | Validé |
 | `DESIGN.md` | Identité graphique et ergonomie | À créer |
 | `ARCHITECTURE.md` | Architecture technique | À créer |
 | `SECURITY.md` | Sécurité et suivi des audits | À créer |
