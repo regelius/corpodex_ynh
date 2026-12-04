@@ -9,3 +9,4 @@
 | 2026-12-05 | `SPECIFICATIONS.md`, `INDEX.md` | Publication du cahier des charges vivant SPEC01 à SPEC13 validé, fondé sur le Répertoire v0.2.1 ; actualisation de l'index. |
 | 2026-12-05 | `DESIGN.md`, `INDEX.md` | Publication du référentiel graphique et ergonomique validé, fondé sur le Répertoire ; actualisation de l'index. |
 | 2026-12-05 | `ARCHITECTURE.md`, `INDEX.md` | Publication du référentiel architectural validé, décrivant le socle technique existant ; actualisation de l'index. |
+| 2026-12-05 | `SECURITY.md`, `DECISIONS.md`, `INDEX.md` | Publication du référentiel de sécurité validé ; historisation de D228 (audit exhaustif et contrôles proportionnés) et actualisation de l'index. |

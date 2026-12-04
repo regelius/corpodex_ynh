@@ -26,7 +26,7 @@ Les documents suivants se trouvent dans `docs/development/`, à l'exception d'`A
 | [SPECIFICATIONS.md](SPECIFICATIONS.md) | Cahier des charges vivant | Validé |
 | [DESIGN.md](DESIGN.md) | Identité graphique et ergonomie | Validé |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture technique | Validé |
-| `SECURITY.md` | Sécurité et suivi des audits | À créer |
+| [SECURITY.md](SECURITY.md) | Sécurité et suivi des audits | Validé |
 | `BACKLOG.md` | Demandes, anomalies et améliorations | À créer |
 | `ROADMAP.md` | Feuille de route | À créer |
 | `STATUS.md` | État du chantier et point de reprise | À créer |

@@ -43,6 +43,7 @@ Registre consolidé et validé par le propriétaire le 5 décembre 2026. Cette d
 | D225 | Autonomie d'exécution de l'agent, sans autonomie décisionnelle. | Active |
 | D226 | Arrêt immédiat du développement en cas de blocage empêchant la livraison. | Active |
 | D227 | Maintenance du référentiel documentaire par l'agent conformément à AGENTS.md. | Active |
+| D228 | Audit exhaustif avant la qualification finale de la v1.0.0 et en cas d'évolution majeure affectant la sécurité ; contrôles proportionnés aux modifications pour les versions intermédiaires (SEC07). | Active |
 
 Les spécifications détaillées sont conservées dans les documents de référence correspondants. Voir également [VISION.md](VISION.md), [AGENTS.md](../../AGENTS.md) et [README.md](../../README.md).
 
