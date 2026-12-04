@@ -1,0 +1,7 @@
+Original build and two separate module-cache-empty rebuilds (explicit toolchain and bundled toolchain):
+bc63f4f4c8002150e8e765ac80f1a5ebd753798ebc10c96af40a34f5432d4574  bin/corpodex-linux-amd64
+bc63f4f4c8002150e8e765ac80f1a5ebd753798ebc10c96af40a34f5432d4574  /mnt/data/_corpodex_target/rebuilt/corpodex-linux-amd64
+bc63f4f4c8002150e8e765ac80f1a5ebd753798ebc10c96af40a34f5432d4574  /mnt/data/_corpodex_target/rebuilt-bundled/corpodex-linux-amd64
+3de5f9a16416b357f16becbf07b3c44c0f2990e6afd9e5de01e0dc07bf9b2cad  bin/corpodex-linux-arm64
+3de5f9a16416b357f16becbf07b3c44c0f2990e6afd9e5de01e0dc07bf9b2cad  /mnt/data/_corpodex_target/rebuilt/corpodex-linux-arm64
+3de5f9a16416b357f16becbf07b3c44c0f2990e6afd9e5de01e0dc07bf9b2cad  /mnt/data/_corpodex_target/rebuilt-bundled/corpodex-linux-arm64

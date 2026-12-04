@@ -1,0 +1,8 @@
+OK Recherche avancee privee
+OK Accents, relations directes, exclusion corbeille et archives par defaut
+OK Phrase exacte, OU entre valeurs et ET entre facettes, dates et archives
+OK Revision historique exacte et numero de telephone normalise
+OK Contenu documentaire actuel/historique, filtre et version de fichier exacte
+OK Syntaxes invalides refusees, saisie litterale
+OK Criteres serveur et reconstruction index des revisions
+OK Restauration ZIP : reconstruction des revisions et criteres preserves

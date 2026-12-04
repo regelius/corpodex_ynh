@@ -1,0 +1,10 @@
+=== RUN   TestPrivateProxyContract
+--- PASS: TestPrivateProxyContract (0.25s)
+PASS
+ok  	corpodex/internal/server	0.258s
+=== RUN   TestTransportModes
+--- PASS: TestTransportModes (0.00s)
+=== RUN   TestNoFallbackSocket
+--- PASS: TestNoFallbackSocket (0.00s)
+PASS
+ok  	corpodex/internal/deployment	0.006s

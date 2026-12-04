@@ -1,0 +1,5 @@
+OK Distinct company tags and explicit missing group; no double count within a tag
+OK Current relations and first/last actual interactions; personal note excluded
+OK Monthly additions, cumulative counts and exact source IDs respect filters
+dbstat available: True
+OK Allocated SQLite pages classified once; breakdown totals reconcile

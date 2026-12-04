@@ -1,0 +1,4 @@
+OK Wallpaper valid and server stored; external image refused
+OK ZIP v5 with divergent current version refused atomically
+OK ZIP v5 with missing current version refused atomically
+OK Valid archive retains records, document and wallpaper

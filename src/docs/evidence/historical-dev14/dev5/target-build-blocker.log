@@ -1,0 +1,4 @@
+go version go1.27.4 linux/amd64
+go: modernc.org/sqlite@v1.63.0: Get "https://proxy.golang.org/modernc.org/sqlite/@v/v1.63.0.info": dial tcp: lookup proxy.golang.org on 168.63.129.16:53: read udp 172.26.39.149:38267->168.63.129.16:53: read: connection refused
+go: golang.org/x/crypto@v0.59.0: Get "https://proxy.golang.org/golang.org/x/crypto/@v/v0.59.0.info": dial tcp: lookup proxy.golang.org on 168.63.129.16:53: read udp 172.26.39.149:45973->168.63.129.16:53: read: connection refused
+exit=1

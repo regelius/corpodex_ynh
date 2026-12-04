@@ -1,0 +1,32 @@
+?   	corpodex/cmd/corpodex	[no test files]
+=== RUN   TestDestinations
+--- PASS: TestDestinations (0.00s)
+=== RUN   TestExtract
+--- PASS: TestExtract (0.00s)
+PASS
+ok  	corpodex/internal/acquisition	0.005s
+=== RUN   TestTOTP
+--- PASS: TestTOTP (0.00s)
+PASS
+ok  	corpodex/internal/auth	0.005s
+=== RUN   TestTypes
+--- PASS: TestTypes (0.00s)
+=== RUN   TestOfficePaths
+--- PASS: TestOfficePaths (0.00s)
+PASS
+ok  	corpodex/internal/document	0.007s
+?   	corpodex/internal/driver	[no test files]
+=== RUN   TestEnvelope
+--- PASS: TestEnvelope (0.45s)
+PASS
+ok  	corpodex/internal/portablecrypt	0.460s
+?   	corpodex/internal/server	[no test files]
+=== RUN   TestReminderTime
+--- PASS: TestReminderTime (0.00s)
+=== RUN   TestPersistentReminder
+--- PASS: TestPersistentReminder (0.05s)
+=== RUN   TestStrictJSON
+--- PASS: TestStrictJSON (0.00s)
+PASS
+ok  	corpodex/internal/store	0.052s
+?   	corpodex/web	[no test files]

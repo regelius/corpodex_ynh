@@ -1,0 +1,9 @@
+OK Aperçu de version privé
+OK Deux versions immuables indexées par le moteur de tâches
+OK Recherche sans accents, résultat dédupliqué et accès exact à la version ancienne
+OK Paramètres validés, transport local désactivé : aucun e-mail émis
+OK Portabilité : réautorisation e-mail obligatoire dans une nouvelle instance
+OK Index documentaire reconstruit automatiquement après restauration
+OK Reconstruction explicite du texte dérivé
+OK Pas d’extraction PDF non isolée
+OK Document dans la corbeille exclu de la recherche

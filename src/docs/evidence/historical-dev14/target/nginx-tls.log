@@ -1,0 +1,6 @@
+OK Nginx TLS / : origine, hote, cookies, ressources, session, CSP et CSRF
+OK Nginx TLS / : flux SSE reel sans buffering et mise a jour SQLite
+OK Nginx TLS / : deconnexion et acces au flux refuse
+OK Nginx TLS /corpodex : origine, hote, cookies, ressources, session, CSP et CSRF
+OK Nginx TLS /corpodex : flux SSE reel sans buffering et mise a jour SQLite
+OK Nginx TLS /corpodex : deconnexion et acces au flux refuse

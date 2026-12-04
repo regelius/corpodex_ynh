@@ -1,0 +1,24 @@
+Opération propriétaire effectuée.
+OK D168 accès anonyme refusé
+OK D167 mauvais mot de passe refusé
+OK D167 connexion propriétaire
+OK D172 CSRF et origine refusés
+OK D07 base initiale vide
+OK D09 création entreprise / UUID
+OK D16/D17 coordonnées multiples
+OK D18 plusieurs entreprises refusées
+OK D27/D32 candidature associée et version
+OK D38/D40 événement relationnel
+OK D38 rattachement obligatoire
+OK D136 conflit de révision
+OK D128 historique des révisions
+OK D126 dépendances bloquent corbeille
+OK D124 archive sans cascade/restauration
+OK D97 index FTS5 insensible aux accents
+OK D66/D69 tâche et échéance
+OK D85/D88/D93 fichier réel, empreinte, version ancienne
+OK D149 persistance et conflit des préférences
+OK D132 contrôle SQLite
+OK D123 export intégral non chiffré, manifeste et versions documentaires
+OK D170 révocation session actuelle
+TOTAL 22 contrôles passés (partiels, pas validation complète des décisions)

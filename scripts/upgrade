@@ -3,6 +3,8 @@ source _common.sh
 source /usr/share/yunohost/helpers
 set -e -o pipefail
 cdx_validate_context
+# Reject a source checkout or invalid assets before stopping or touching the instance.
+cdx_prepare_target_assets ../assets
 cdx_stop
 cdx_permissions
 # The automatic safety backup may be older than the last write. Take a final snapshot after stopping.
@@ -11,7 +13,8 @@ rollback="$data_dir/.upgrade-rollback"
 [[ ! -e "$rollback" && ! -L "$rollback" ]] || ynh_die 'Unresolved previous upgrade snapshot; refusing another upgrade'
 cdx_snapshot "$rollback"
 ynh_script_progression 'Updating Corpodex binaries and validating data...'
-cdx_install_assets ../assets
+cdx_install_assets "$cdx_target_assets"
+cdx_cleanup_target_assets ../assets
 cdx_as_app "$binary" -data "$instance" -check-instance
 cdx_configure_units
 ynh_config_add_nginx

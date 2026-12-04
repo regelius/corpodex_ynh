@@ -1,0 +1,25 @@
+OK New diagnostic and archive endpoints require authentication
+OK Stale or duplicate archive selection rolls back the complete transaction
+OK Atomic mixed archive/trash restore preserves historical revisions
+OK Journal date boundaries include fractional midnight, exact filtering and keyset pagination
+OK Invalid journal filters and cursors rejected
+OK Validated module defaults and retention scheduling persist independently
+OK Actual read-only integrity scan completes with current revision and inventory counts
+OK Read-only diagnostic detects corrupted original without modifying bytes
+OK Office: session and exact integer revision required
+OK Word: titles, emphasis, table and inert literal markup
+OK Excel: sheet order, shared strings, sparse cells and cached formula values only
+OK PowerPoint: declared slide order, previous version and original preserved
+OK XML directives fail closed; prior previews still available
+OK Other file types cannot enter Office parser
+OK Content hash verified before structural preview
+OK Office preview is read-only and database remains intact
+OK Distinct company tags and explicit missing group; no double count within a tag
+OK Current relations and first/last actual interactions; personal note excluded
+OK Monthly additions, cumulative counts and exact source IDs respect filters
+dbstat available: True
+OK Allocated SQLite pages classified once; breakdown totals reconcile
+OK Real dev.12 database reopened without data or profile change
+OK Portable dev.12 ZIP v6 restored with data and history
+OK Real dev.13 database reopened without data or profile change
+OK Portable dev.13 ZIP v6 restored with data and history

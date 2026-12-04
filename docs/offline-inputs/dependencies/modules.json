@@ -1,0 +1,126 @@
+{
+  "provenance": "User supplied upstream source archives; local SHA-256; module hashes reconstructed using Go 1.27.4 x/mod/zip; cross-check against go.sum within supplied archives; no independent Go sumdb verification.",
+  "modules": [
+    {
+      "module": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "folder": "bigfft-24d4a6f8daece64d3c9a7660d4ee0974c4e31021",
+      "archive": "archives/bigfft-24d4a6f8daece64d3c9a7660d4ee0974c4e31021.zip",
+      "sha256": "2a990a6a999da3f229dabf4e005e236e8b3a6c21a07b807b19884e54a3a126cd",
+      "bytes": 20738,
+      "go_module_hash": "h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=",
+      "go_mod_hash": "h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "golang.org/x/crypto",
+      "version": "v0.59.0",
+      "folder": "crypto-0.59.0",
+      "archive": "archives/crypto-0.59.0.zip",
+      "sha256": "dd29de316789ced0c96b56a948f0143ae8e24e68a2c0721207b2c75462ea2abf",
+      "bytes": 2293337,
+      "go_module_hash": "h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=",
+      "go_mod_hash": "h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=",
+      "crosscheck": "NO_UPSTREAM_REFERENCE"
+    },
+    {
+      "module": "github.com/dustin/go-humanize",
+      "version": "v1.1.0",
+      "folder": "go-humanize-1.1.0",
+      "archive": "archives/go-humanize-1.1.0.zip",
+      "sha256": "f69b7b6371a3dbe46eb229532da37095d0af3be1c7bb52a275ec153db69657bd",
+      "bytes": 35433,
+      "go_module_hash": "h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=",
+      "go_mod_hash": "h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "github.com/mattn/go-isatty",
+      "version": "v0.0.24",
+      "folder": "go-isatty-0.0.24",
+      "archive": "archives/go-isatty-0.0.24.zip",
+      "sha256": "c669e169d33e9ff724eec019c4738133b6ffa07e68dae07e342d359d363e04f3",
+      "bytes": 9005,
+      "go_module_hash": "h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=",
+      "go_mod_hash": "h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "github.com/ncruces/go-strftime",
+      "version": "v1.1.0",
+      "folder": "go-strftime-1.1.0",
+      "archive": "archives/go-strftime-1.1.0.zip",
+      "sha256": "78928421bfafbe441af83ebd3694d73812cfd3022cb9ebda7d5bef30c62dd5e8",
+      "bytes": 16025,
+      "go_module_hash": "h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=",
+      "go_mod_hash": "h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "modernc.org/libc",
+      "version": "v1.80.1",
+      "folder": "libc-v1.80.1",
+      "archive": "archives/libc-v1.80.1.zip",
+      "sha256": "c9be12716ede81b89ad4f236b84a25c4d61e5be2832a114e66812cd42fd2e4aa",
+      "bytes": 18352270,
+      "go_module_hash": "h1:ejn7HtTV3GknNKbklqWQ1nvUrfX8mTxs1D+xp/JQwy4=",
+      "go_mod_hash": "h1:pvo25Rs3OJEbDqhUV9jdEGevxeLJrJeDmNid/AcQV1g=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "folder": "mathutil-v1.7.1",
+      "archive": "archives/mathutil-v1.7.1.zip",
+      "sha256": "c289043a6363979f0abbe85e5f47209100164d9050d8648429fe746130c6b009",
+      "bytes": 135212,
+      "go_module_hash": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=",
+      "go_mod_hash": "h1:4p5IwJITfppl0G4sUEDtCr4DthTaT47/N3aT6MhfgJg=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "modernc.org/memory",
+      "version": "v1.12.1",
+      "folder": "memory-v1.12.1",
+      "archive": "archives/memory-v1.12.1.zip",
+      "sha256": "94b72273f32fcf5a1749adcfa3b232a5b0d0daf8d65464ab232d5d534d57ed4a",
+      "bytes": 44054,
+      "go_module_hash": "h1:nFMiWrpStgZczNl6XI9GnIk/rWhYIyHGUaR04pGbp9g=",
+      "go_mod_hash": "h1:/JP4VbVC+K5sU2wZi9bHoq2MAkCnrt2r98UGeSK7Mjw=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "modernc.org/sqlite",
+      "version": "v1.63.0",
+      "folder": "sqlite-v1.63.0",
+      "archive": "archives/sqlite-v1.63.0.zip",
+      "sha256": "d3a20a05f5153a93af514f349f7502422cfdffa3bbe35e5d38a7b2255249aa32",
+      "bytes": 22777473,
+      "go_module_hash": "h1:ClxazqRFNfr7XPHTVLbyzTVz2PjWPz+BfJNu2e8JDMs=",
+      "go_mod_hash": "h1:Jzjh1mt4s0HuQ0KvtB1LIuHiGRmU2D5pgj8dUhW7/SE=",
+      "crosscheck": "NO_UPSTREAM_REFERENCE"
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "folder": "sys-0.50.0",
+      "archive": "archives/sys-0.50.0.zip",
+      "sha256": "a6b7237f32bb11132bd88cf90d73b1af025d7aa4eafa73c44cb922eff27c11dc",
+      "bytes": 2012542,
+      "go_module_hash": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=",
+      "go_mod_hash": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=",
+      "crosscheck": "MATCH"
+    },
+    {
+      "module": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "folder": "uuid-1.6.0",
+      "archive": "archives/uuid-1.6.0.zip",
+      "sha256": "975e03ba59248e3f27317a32e3801e67de49bec37eef2005fd327b0f0a41631f",
+      "bytes": 31046,
+      "go_module_hash": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+      "go_mod_hash": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+      "crosscheck": "MATCH"
+    }
+  ]
+}

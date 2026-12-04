@@ -3,9 +3,12 @@ source _common.sh
 source /usr/share/yunohost/helpers
 set -e -o pipefail
 cdx_validate_context
+# Reject a source checkout or invalid assets before stopping or touching the instance.
+cdx_prepare_target_assets ../assets
 cdx_permissions
 ynh_script_progression 'Installing verified Corpodex binaries...'
-cdx_install_assets ../assets
+cdx_install_assets "$cdx_target_assets"
+cdx_cleanup_target_assets ../assets
 # Retained data after an unpurged removal must not be reset by a reinstall.
 if [[ -f "$instance/corpodex.sqlite" ]]; then
     cdx_as_app "$binary" -data "$instance" -check-instance

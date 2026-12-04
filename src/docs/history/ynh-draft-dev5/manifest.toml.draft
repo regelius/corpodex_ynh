@@ -1,0 +1,34 @@
+# DRAFT ONLY. No published source URL or checksums yet. Not installable.
+packaging_format = 2
+id = "corpodex"
+name = "Corpodex"
+description.en = "Personal professional relationship memory"
+description.fr = "Mémoire professionnelle personnelle"
+version = "0.1.0-dev.5~ynh1"
+maintainers = []
+[upstream]
+license = "AGPL-3.0-only"
+[integration]
+yunohost = ">= 12.1.43"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64"]
+multi_instance = false
+ldap = false
+sso = false
+disk = "150M"
+ram.build = "0M"
+ram.runtime = "256M"
+[install.domain]
+type = "domain"
+[install.path]
+type = "path"
+default = "/corpodex"
+[install.init_main_permission]
+type = "group"
+default = "visitors"
+[resources.system_user]
+[resources.install_dir]
+[resources.data_dir]
+[resources.permissions]
+main.url = "/"
+main.auth_header = false

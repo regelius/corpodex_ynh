@@ -1,0 +1,256 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "Corpodex",
+      "version": "0.1.0-dev.14",
+      "bom-ref": "corpodex@0.1.0-dev.14"
+    },
+    "properties": [
+      {
+        "name": "corpodex:scope",
+        "value": "Source module inventory, not an audited runtime SBOM"
+      },
+      {
+        "name": "corpodex:toolchain",
+        "value": "Go 1.27.4"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "bom-ref": "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+      "purl": "pkg:golang/github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "2a990a6a999da3f229dabf4e005e236e8b3a6c21a07b807b19884e54a3a126cd"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/crypto",
+      "version": "v0.59.0",
+      "bom-ref": "golang.org/x/crypto@v0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.59.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "dd29de316789ced0c96b56a948f0143ae8e24e68a2c0721207b2c75462ea2abf"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "NO_UPSTREAM_REFERENCE"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/dustin/go-humanize",
+      "version": "v1.1.0",
+      "bom-ref": "github.com/dustin/go-humanize@v1.1.0",
+      "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "f69b7b6371a3dbe46eb229532da37095d0af3be1c7bb52a275ec153db69657bd"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/mattn/go-isatty",
+      "version": "v0.0.24",
+      "bom-ref": "github.com/mattn/go-isatty@v0.0.24",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "c669e169d33e9ff724eec019c4738133b6ffa07e68dae07e342d359d363e04f3"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/ncruces/go-strftime",
+      "version": "v1.1.0",
+      "bom-ref": "github.com/ncruces/go-strftime@v1.1.0",
+      "purl": "pkg:golang/github.com/ncruces/go-strftime@v1.1.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "78928421bfafbe441af83ebd3694d73812cfd3022cb9ebda7d5bef30c62dd5e8"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "modernc.org/libc",
+      "version": "v1.80.1",
+      "bom-ref": "modernc.org/libc@v1.80.1",
+      "purl": "pkg:golang/modernc.org/libc@v1.80.1",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "c9be12716ede81b89ad4f236b84a25c4d61e5be2832a114e66812cd42fd2e4aa"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:ejn7HtTV3GknNKbklqWQ1nvUrfX8mTxs1D+xp/JQwy4="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "modernc.org/mathutil",
+      "version": "v1.7.1",
+      "bom-ref": "modernc.org/mathutil@v1.7.1",
+      "purl": "pkg:golang/modernc.org/mathutil@v1.7.1",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "c289043a6363979f0abbe85e5f47209100164d9050d8648429fe746130c6b009"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "modernc.org/memory",
+      "version": "v1.12.1",
+      "bom-ref": "modernc.org/memory@v1.12.1",
+      "purl": "pkg:golang/modernc.org/memory@v1.12.1",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "94b72273f32fcf5a1749adcfa3b232a5b0d0daf8d65464ab232d5d534d57ed4a"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:nFMiWrpStgZczNl6XI9GnIk/rWhYIyHGUaR04pGbp9g="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "modernc.org/sqlite",
+      "version": "v1.63.0",
+      "bom-ref": "modernc.org/sqlite@v1.63.0",
+      "purl": "pkg:golang/modernc.org/sqlite@v1.63.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "d3a20a05f5153a93af514f349f7502422cfdffa3bbe35e5d38a7b2255249aa32"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:ClxazqRFNfr7XPHTVLbyzTVz2PjWPz+BfJNu2e8JDMs="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "NO_UPSTREAM_REFERENCE"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "golang.org/x/sys",
+      "version": "v0.50.0",
+      "bom-ref": "golang.org/x/sys@v0.50.0",
+      "purl": "pkg:golang/golang.org/x/sys@v0.50.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "a6b7237f32bb11132bd88cf90d73b1af025d7aa4eafa73c44cb922eff27c11dc"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "bom-ref": "github.com/google/uuid@v1.6.0",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+      "properties": [
+        {
+          "name": "corpodex:sourceArchiveSHA256",
+          "value": "975e03ba59248e3f27317a32e3801e67de49bec37eef2005fd327b0f0a41631f"
+        },
+        {
+          "name": "corpodex:goModuleHash",
+          "value": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0="
+        },
+        {
+          "name": "corpodex:crosscheck",
+          "value": "MATCH"
+        }
+      ]
+    }
+  ]
+}

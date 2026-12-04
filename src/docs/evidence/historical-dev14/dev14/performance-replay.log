@@ -1,0 +1,13 @@
+=== RUN   TestPerformanceCorpus
+=== RUN   TestPerformanceCorpus/10000
+    performance_corpus_test.go:159: entities=10000 versions=10101 seed=3.79885021s
+    performance_corpus_test.go:179: advanced exact ms samples=[1.196 1.019 0.916 0.868 0.828 1.2 0.793 0.851 1.048] median=0.916 max=1.200
+    performance_corpus_test.go:179: advanced common ms samples=[251.263 253.197 252.52 248.181 286.938 244.739 257.673 241.286 279.609] median=252.520 max=286.938
+    performance_corpus_test.go:179: get one company ms samples=[0.291 0.089 0.081 0.073 0.069 0.066 0.226 0.079 0.067] median=0.079 max=0.291
+    performance_corpus_test.go:179: snapshot all ms samples=[178.938 122.193 122.005] median=122.193 max=178.938
+    performance_corpus_test.go:179: save company revision ms samples=[10.375 7.938 6.549 6.808 7.057] median=7.057 max=10.375
+    performance_corpus_test.go:217: sqlite+wal=44974872 bytes
+--- PASS: TestPerformanceCorpus (6.80s)
+    --- PASS: TestPerformanceCorpus/10000 (6.80s)
+PASS
+ok  	corpodex/internal/store	6.810s

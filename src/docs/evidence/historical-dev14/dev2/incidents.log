@@ -1,0 +1,9 @@
+OK Migration réelle dev.1 vers schéma 2 : données et document inchangés
+OK Restauration ZIP format 1 produit par le binaire dev.1
+OK Type de fichier contrôlé ; faux PDF et exécutable rejetés sans modifier la révision
+OK Rappel généré sur le serveur sans session navigateur après redémarrage
+OK Lecture et report du rappel indépendants du statut et de la date de la tâche
+OK Restauration du rappel et de son report dans le ZIP format 2
+OK Achèvement rend le rappel obsolète, sans duplicata
+OK Référence corrompue détectée au démarrage ; écritures métier refusées
+OK Reprise des écritures après correction hors ligne et contrôle au redémarrage

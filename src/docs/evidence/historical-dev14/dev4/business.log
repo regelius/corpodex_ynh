@@ -1,0 +1,21 @@
+OK Migration dev.3 → schéma 4 : aucune donnée ni fait historique inventé
+OK Réimportation d’un ZIP historique, champs nouveaux vides
+OK Statistiques privées et dénominateur nul non calculable
+OK Rattachement direct entreprise/campagne et objectifs
+OK Rémunérations : bornes contrôlées et données incomplètes conservées
+OK Créations automatiques, brouillon et envoi non daté exclus
+OK Statut Entretiens ne crée aucun entretien réel ; proposition et acceptation distinctes
+OK Jalons réels dédupliqués par candidature, première date, médiane, chronologie incohérente exclue
+OK Événements de gestion protégés, jalons sans candidature refusés
+OK Réouverture : historique des étapes conservé et candidature comptée une seule fois
+OK Filtres de cohorte cumulatifs, comparaisons et accès aux identifiants sources
+OK Inclusion explicite des archives, sans double comptage
+OK Rémunérations séparées par devise, période, nature et bornes
+OK Récurrence mensuelle fixe, fin de mois bissextile et événement de gestion
+OK Ancre de fin de mois préservée après février
+OK Réouverture puis achèvement : aucun doublon de récurrence
+OK Récurrence après achèvement et conversion facultative, atomique, en échange réel
+OK Récurrences invalides et falsification de la filiation refusées/neutralisées
+OK ZIP v4 aller-retour : récurrences, jalons, statistiques identiques
+OK Cycle de récurrences importé refusé sans écritures partielles
+OK Redémarrage et persistance complète du schéma 4

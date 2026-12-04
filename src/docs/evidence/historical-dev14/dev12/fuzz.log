@@ -1,0 +1,14 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/9 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 9/9 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 40703 (13563/sec), new interesting: 71 (total: 80)
+fuzz: elapsed: 6s, execs: 95812 (18372/sec), new interesting: 84 (total: 93)
+fuzz: elapsed: 8s, execs: 124121 (13513/sec), new interesting: 90 (total: 99)
+PASS
+ok  	corpodex/internal/acquisition	8.109s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/8 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 8/8 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 9430 (3141/sec), new interesting: 51 (total: 59)
+fuzz: elapsed: 6s, execs: 19755 (3444/sec), new interesting: 89 (total: 97)
+fuzz: elapsed: 8s, execs: 26059 (3105/sec), new interesting: 101 (total: 109)
+PASS
+ok  	corpodex/internal/store	8.052s

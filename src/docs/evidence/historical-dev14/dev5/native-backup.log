@@ -1,0 +1,11 @@
+OK Sauvegarde technique refusee si service actif
+OK Snapshot SQLite et deux versions physiques verifies par manifeste
+OK Sauvegarde sans ecrasement ni copie dans sa propre source
+OK Restauration technique : proprietaire, documents, donnees, preferences conserves, sessions neuves
+OK Restauration refusee sur instance existante
+OK Alteration detectee avant toute restauration
+OK Fichier non declare refuse
+OK Chemin dangereux refuse dans le manifeste
+OK Lien symbolique refuse meme si le contenu cible est identique
+OK Source documentaire endommagee : aucune sauvegarde declaree valide
+OK Binaire laboratoire refuse toujours le transport de production

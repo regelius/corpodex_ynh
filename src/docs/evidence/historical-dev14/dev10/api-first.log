@@ -1,0 +1,12 @@
+OK Workspace: contexte, widgets, apparence, formats et modules dans le profil serveur partagé
+OK Conflit de révision entre deux sessions
+OK Validation des réglages et refus des valeurs malformées
+OK Création atomique de la fiche et du fichier avec première version cohérente
+OK Aucun document vide ou blob orphelin après quatre refus
+OK Remplacement avec révision périmée refusé sans changement
+OK Remplacement atomique : anciennes versions documentaires inchangées
+OK Déduplication physique et métriques de stockage vérifiées
+OK La limite configurable protège aussi l’ancienne route de versionnement
+OK Archive portable v5 conserve profils, versions et contenus
+OK Réinitialisation de présentation : données et fichiers inchangés
+OK Intégrité SQLite et documentaire après les essais

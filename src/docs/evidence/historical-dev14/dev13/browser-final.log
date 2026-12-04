@@ -1,0 +1,6 @@
+OK Undo/redo includes toolbar formatting and ordinary typing
+OK Nested formatting and table literal survive visual edit and persisted source; HTML inert
+OK Three structured Office previews in Chromium, named sheets and slide ordering; no active markup
+OK Dense graph: 173 nodes accessible over two bounded pages with retained anchor
+OK All incident links remain inspectable and navigable across pages
+OK Cumulative statistics and paginated exact source drilldown for 172 contacts

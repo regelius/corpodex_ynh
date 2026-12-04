@@ -1,0 +1,8 @@
+OK Office: session and exact integer revision required
+OK Word: titles, emphasis, table and inert literal markup
+OK Excel: sheet order, shared strings, sparse cells and cached formula values only
+OK PowerPoint: declared slide order, previous version and original preserved
+OK XML directives fail closed; prior previews still available
+OK Other file types cannot enter Office parser
+OK Content hash verified before structural preview
+OK Office preview is read-only and database remains intact

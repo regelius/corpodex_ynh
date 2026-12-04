@@ -1,0 +1,4 @@
+OK Invalid initial language rejected before database creation
+OK English login and profile initialized together; duplicate owner cannot change language
+OK Language preference follows owner across unauthenticated login pages
+OK Session ceiling enforced without blocking replacement of current session

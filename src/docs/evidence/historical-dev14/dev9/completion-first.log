@@ -1,0 +1,10 @@
+OK Document lie a deux fiches de chacun des cinq types et ancien rattachement conserve
+OK Types de liens et unicite du rattachement contact proteges
+OK Recherche et export de la seconde entreprise retrouvent le document et son original
+OK Suppression protegee par associations actuelles puis historiques
+OK Deux historiques desactives par defaut
+OK Historique des recherches opt-in, dedoublonnage et ordre
+OK Historiques entre sessions, protection contre ecrasement par profil
+OK Validation des entrees et effacement independant
+OK Archive v5 : liens multiples, historiques et groupes restaures
+OK Migration reelle dev8 vers schema 5 et restauration ZIP v4 sans modification des anciennes fiches

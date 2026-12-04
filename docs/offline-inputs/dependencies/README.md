@@ -1,0 +1,3 @@
+# Sources amont conservées
+
+Onze fichiers ZIP originaux reçus du propriétaire, inchangés. `modules.json` contient module, version, taille, SHA-256, empreinte Go reconstituée et résultat de comparaison inter-archives. `SHA256SUMS` permet de vérifier les octets. Les sources et licences d'origine sont incluses. La concordance de 9 modules avec les go.sum fournis ne remplace pas une vérification par sum.golang.org ou une attestation amont indépendante. Les deux modules directs n'ont pas de référence indépendante accessible dans cet environnement. Voir le rapport cible. Ne pas utiliser les archives pour une publication stable avant audit.

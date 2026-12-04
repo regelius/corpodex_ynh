@@ -1,0 +1,5 @@
+=== RUN   TestTargetSQLiteWAL
+    target_integration_test.go:45: SQLite 3.54.1; journal wal; integrity ok; second connection PRAGMA and FK validated
+--- PASS: TestTargetSQLiteWAL (0.01s)
+PASS
+ok  	corpodex/internal/store	0.018s

@@ -1,0 +1,15 @@
+OK Sonde isolation PDF positive sous UID non privilegie, NoNewPrivileges et bounding set vide
+OK PDF reel indexe et retrouve, original byte-a-byte inchange
+OK PDF invalide refuse sans alterer le texte de la version precedente
+OK Reconstruction de l index PDF
+OK Repertoires temporaires PDF nettoyes
+OK Execution root : extraction refusee meme avec opt-in
+OK Invocation directe du worker hors namespaces refusee
+OK Visual PDF is authenticated
+OK Page rasterized in restricted worker, valid bounded PNG with visible text
+OK Out-of-range, fractional and missing pages refused
+OK Invalid new version does not affect old rendering or original bytes
+OK Non-PDF cannot enter PDF renderer
+OK Temporary sandbox roots cleaned
+OK Render denied when sandbox cannot be activated
+OK Direct host invocation denied

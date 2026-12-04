@@ -1,0 +1,7 @@
+OK UI sécurité et sessions simulées
+OK UI activation TOTP et affichage codes simulés
+OK UI confirmation du mot de passe archive
+OK UI restauration avec confirmation simulée
+OK UI préremplissage annonce sans sauvegarde automatique
+OK UI lecture notification indépendante de la tâche
+OK UI champ TOTP révélé après demande simulée

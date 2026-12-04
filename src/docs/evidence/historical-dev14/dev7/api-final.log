@@ -1,0 +1,12 @@
+OK Referentiels valides, langue et refus de couleurs injectees
+OK Fusion transactionnelle des etiquettes, versions anciennes intactes
+OK Brouillons persistants, CAS entre sessions et sauvegarde du bureau independante
+OK Champ secret refuse et revision de fiche obsolete non ecrasee
+OK Faute simple indicative, phrase exacte non elargie
+OK Version ancienne annonce choisie, lien exact preserve apres envoi
+OK Restauration documentaire comme nouvelle version, originaux intacts
+OK Purge sur corbeille uniquement, code lie a la fiche et non rejouable
+OK Purge bloquee par relation uniquement historique
+OK Snapshot groupe coherent avec fiches individuelles
+OK Restauration integrale des brouillons et referentiels, effacement CAS
+OK Integrite relationnelle apres operations sensibles

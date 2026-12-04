@@ -1,0 +1,27 @@
+"""Chromium with real API fixture: local offer extraction, wallpaper, three-way edit."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+from PIL import Image
+import json,tempfile,urllib.request,urllib.error,io
+from dev2_api import Client,start,stop,ok
+base=Path(__file__).resolve().parents[1]
+with tempfile.TemporaryDirectory(prefix='cdx-dev12-ui-') as td:
+ p=start(Path(td),18935)
+ try:
+  c=Client(18935);c.login();c2=Client(18935);c2.login();co=c.req('companies','POST',{'name':'Société test','country':'France','city':'Paris'})
+  def bridge(source,path,method,body):
+   assert path.startswith('api/v1/') and method in ('GET','POST','PATCH','DELETE');data=body.encode() if isinstance(body,str) else None;h={'Origin':c.base,'X-CSRF-Token':c.csrf}
+   if data is not None:h['Content-Type']='application/json'
+   req=urllib.request.Request(c.base+'/'+path,data=data,headers=h,method=method)
+   try:
+    with c.op.open(req,timeout=20) as r:return {'status':r.status,'body':json.loads(r.read())}
+   except urllib.error.HTTPError as ex:return {'status':ex.code,'body':json.loads(ex.read())}
+  with sync_playwright() as pw:
+   br=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=br.new_page(viewport={'width':1440,'height':920});errs=[];page.set_default_timeout(12000);page.on('pageerror',lambda e:errs.append(str(e)));page.on('dialog',lambda d:d.accept());page.expose_binding('cdxRequest',bridge)
+   page.set_content('<html><head><style>'+(base/'web/style.css').read_text()+'</style></head><body><main class="shell dark mode-3" id="shell"></main></body></html>');page.add_script_tag(content="""window.EventSource=class{addEventListener(){} close(){}};window.fetch=async(u,o={})=>{let r=await window.cdxRequest(u,o.method||'GET',o.body||null);return {ok:r.status>=200&&r.status<300,status:r.status,json:async()=>r.body}};""");page.add_script_tag(content=(base/'web/app.js').read_text());page.locator('.topbar').wait_for(timeout=10000)
+   # Explicit local import preserves existing title and the complete original.
+   page.keyboard.press('Control+k');page.locator('#global-search').fill('>annonces');page.locator('#search-results [data-a="module:offers"]').click();page.locator('.window[data-kind=offers]').last.locator('[data-a="form:offer"]').click();f=page.locator('#edit-form');f.locator('input[name=title]').fill('Titre conservé');text='Poste : Autre titre\nLieu : Marseille\nDate de publication : 30/11/2026\nContrat : CDI\nEntreprise : Société test\nDevise : EUR\nhttps://example.invalid/job\nDescription originale.';f.locator('[name=text]').fill(text);f.locator('[name=date]').fill('');f.locator('[data-a="offer-paste"]').click();expect(f.locator('[name=location]')).to_have_value('Marseille');expect(f.locator('input[name=title]')).to_have_value('Titre conservé');expect(f.locator('[name=date]')).to_have_value('2026-11-30');expect(f.locator('[name=company]')).to_have_value(co['id']);expect(f.locator('[name=text]')).to_have_value(text);f.locator('button[type=submit]').click();f.wait_for(state='detached');assert c.req('snapshot')['offers'][0]['text']==text;ok('Explicit paste extraction, existing title and complete text preserved')
+   page.locator('.topbar [data-a="module:settings"]').click();w=page.locator('.window[data-kind=settings]').last;w.locator('[data-a="workspace-tab:appearance"]').click();buf=io.BytesIO();Image.new('RGB',(90,60),(20,80,150)).save(buf,format='PNG');w.locator('[data-wallpaper]').set_input_files({'name':'test.png','mimeType':'image/png','buffer':buf.getvalue()});page.wait_for_function("document.querySelector('.wallpaper')?.style.backgroundImage.includes('data:image/jpeg')");assert c2.req('preferences')['backgroundImage'].startswith('data:image/jpeg;base64,');assert 'data:image/jpeg' in page.locator('.wallpaper').evaluate('(x)=>x.style.backgroundImage');w.locator('[data-a="wallpaper-clear"]').click();page.wait_for_function("!document.querySelector('.wallpaper')?.style.backgroundImage.includes('data:image/jpeg')");assert not c2.req('preferences').get('backgroundImage');ok('Local wallpaper normalized, shared by profile and removable')
+   page.keyboard.press('Control+k');page.locator('#global-search').fill('Société test');page.locator('#search-results [data-a="open:company:'+co['id']+'"]').first.click();page.locator('.window[data-kind=company]').last.locator('[data-a="form:company:'+co['id']+'"]').first.click();f=page.locator('#edit-form');f.locator('[data-draft-message]').wait_for();page.wait_for_timeout(300);f.locator('input[name=name]').fill('Mon nom');server=c2.req('companies/'+co['id'],'PATCH',{'rev':co['rev'],'name':'Nom distant','city':'Lyon'});f.locator('button[type=submit]').click();d=page.locator('#lab-dialog');d.locator('[data-conflict-form]').wait_for();d.locator('input[value=local]').first.check();d.locator('button[type=submit]').click();d.wait_for(state='detached');assert f.locator('input[name=name]').input_value()=='Mon nom';assert f.locator('input[name=city]').input_value()=='Lyon';assert c2.req('companies/'+co['id'])['name']=='Nom distant';f.locator('button[type=submit]').click();f.wait_for(state='detached');after=c2.req('companies/'+co['id']);assert after['name']=='Mon nom' and after['city']=='Lyon' and after['rev']==server['rev']+1;ok('Concurrent edits compared; independent server edit retained; explicit second save required')
+   assert not errs,errs;br.close()
+ finally:stop(p)

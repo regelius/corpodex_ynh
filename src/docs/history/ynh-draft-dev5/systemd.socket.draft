@@ -1,0 +1,11 @@
+[Unit]
+Description=Corpodex private HTTP socket
+[Socket]
+ListenStream=/run/__APP__.sock
+SocketUser=__APP__
+SocketGroup=www-data
+SocketMode=0660
+RemoveOnStop=true
+Service=__APP__.service
+[Install]
+WantedBy=sockets.target

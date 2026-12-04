@@ -1,0 +1,27 @@
+OK Liste des sessions distinctes
+OK Récupération refusée si service actif
+OK Activation TOTP prouvée, dix codes, révocation des autres sessions
+OK Mot de passe seul refusé après activation
+OK Code TOTP valide puis rejeu refusé
+OK Code de récupération consommé une seule fois
+OK Révocation individuelle
+OK Désactivation TOTP confirmée et révocation
+OK Six destinations/protocoles interdits refusés par API
+OK Historique des révisions documentaires complété
+OK Historique de l’archivage conservé
+OK Intégrité de deux blobs et des références
+OK Fichier altéré/manquant détecté ; export altéré refusé
+OK Orphelin signalé sans suppression et index reconstructible
+OK Export ZIP et enveloppe chiffrée réelle
+OK Déchiffrement indépendant en ZIP standard
+OK Confirmation aléatoire obligatoire
+OK ZIP invalide refusé sans écritures
+OK Traversée de répertoire refusée
+OK Empreinte de données falsifiée refusée
+OK Relation falsifiée même avec manifeste recalculé refusée transactionnellement
+OK Mot de passe archive erroné refusé
+OK Archive chiffrée altérée refusée
+OK Restauration complète des six entités, IDs, relations, versions, fichiers et préférences ; non-écrasement
+OK Propriétaire destination conservé, compte source non transféré
+OK Récupération administrateur hors ligne, anciennes sessions et mot de passe invalidés, données préservées
+TOTAL 26 contrôles dev.2 réels (partiels)

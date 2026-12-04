@@ -1,0 +1,12 @@
+bin/corpodex-linux-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=MQOBUw_clGbn8Xk4kukP/M9z1HGhTepLw_jTtWB62/ORpDz51sOU_4nJWwHgJl/ewh8fJ5_7BdMQFzrh9jn, BuildID[sha1]=25fa33fc24e62d698d240347c7c4b825f4026244, with debug_info, not stripped
+bin/corpodex-linux-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=D2eFcLV_ZdmVIWPvfoP0/0GEgghuVw-Z7fr1CIvAe/Ox-4BQW4Vu8DZ9id99OK/vZhhqfq-k_MfIEC9TCiS, BuildID[sha1]=f89c72f23286d52417440c1bf86cab6073be525b, with debug_info, not stripped
+5990e3b395fe253a1aedc39d787299cea5373958eeec410823bf8b27d14851ea  corpodex-linux-amd64.tar.gz
+7c8e1aa476b37610f1c595134f8028a2d72c88c6ae84b2191c7a6d50d96858ba  corpodex-linux-arm64.tar.gz
+migration: 0
+browser: 0
+extra: 0
+target: 0
+hooks: 0
+workspace: 0
+chronos: 0
+https-browser: 1

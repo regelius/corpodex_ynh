@@ -1,0 +1,17 @@
+/src/bin/
+/src/build-info/
+/src/build-offline-output/
+/src/data/
+/src/logs/
+/dist/
+__pycache__/
+*.sqlite
+*.sqlite-*
+*.cdx
+/assets/corpodex-linux-*.tar.gz
+/assets/SHA256SUMS
+/assets/VERSION
+
+/assets/.prepared.*/
+
+/src/fixtures/dev14/corpodex-linux-amd64.tar.gz

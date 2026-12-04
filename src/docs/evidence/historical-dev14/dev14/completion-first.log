@@ -1,0 +1,8 @@
+OK New diagnostic and archive endpoints require authentication
+OK Stale or duplicate archive selection rolls back the complete transaction
+OK Atomic mixed archive/trash restore preserves historical revisions
+OK Journal date boundaries include fractional midnight, exact filtering and keyset pagination
+OK Invalid journal filters and cursors rejected
+OK Validated module defaults and retention scheduling persist independently
+OK Actual read-only integrity scan completes with current revision and inventory counts
+OK Read-only diagnostic detects corrupted original without modifying bytes

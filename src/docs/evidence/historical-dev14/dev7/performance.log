@@ -1,0 +1,40 @@
+=== RUN   TestPerformanceCorpus
+=== RUN   TestPerformanceCorpus/127
+    performance_corpus_test.go:159: entities=127 versions=127 seed=46.689149ms
+    performance_corpus_test.go:179: advanced exact ms samples=[1.159 1.945 0.913 2.303 0.947 0.941 0.971 1.079 1.297] median=1.079 max=2.303
+    performance_corpus_test.go:179: advanced common ms samples=[9.089 5.214 6.139 4.958 3.959 5.735 5.195 5.258 4.64] median=5.214 max=9.089
+    performance_corpus_test.go:179: get one company ms samples=[0.156 0.08 0.073 0.062 0.062 0.073 0.065 0.064 0.106] median=0.073 max=0.156
+    performance_corpus_test.go:179: snapshot all ms samples=[3.282 1.315 1.619] median=1.619 max=3.282
+    performance_corpus_test.go:179: save company revision ms samples=[4.087 1.528 1.704 1.548 2.529] median=1.704 max=4.087
+    performance_corpus_test.go:217: sqlite+wal=1174208 bytes
+=== RUN   TestPerformanceCorpus/9510
+    performance_corpus_test.go:159: entities=9510 versions=9606 seed=4.088709432s
+    performance_corpus_test.go:179: advanced exact ms samples=[1.098 1.172 0.827 0.909 0.865 1.023 0.791 0.654 0.691] median=0.865 max=1.172
+    performance_corpus_test.go:179: advanced common ms samples=[238.736 206.594 193.894 222.828 212.557 201.299 211.818 200.171 241.549] median=211.818 max=241.549
+    performance_corpus_test.go:179: get one company ms samples=[0.216 0.101 0.072 0.188 0.072 0.064 0.061 0.211 0.177] median=0.101 max=0.216
+    performance_corpus_test.go:179: snapshot all ms samples=[96.863 78.505 93.498] median=93.498 max=96.863
+    performance_corpus_test.go:179: save company revision ms samples=[7.547 6.795 6.603 6.462 5.373] median=6.603 max=7.547
+    performance_corpus_test.go:217: sqlite+wal=43791768 bytes
+=== RUN   TestPerformanceCorpus/10000
+    performance_corpus_test.go:159: entities=10000 versions=10101 seed=2.865337018s
+    performance_corpus_test.go:179: advanced exact ms samples=[1.888 1.371 0.864 1.262 0.87 0.832 0.827 0.833 0.828] median=0.864 max=1.888
+    performance_corpus_test.go:179: advanced common ms samples=[242.384 201.653 209.717 213.896 213.507 212.79 200.1 200.47 262.35] median=212.790 max=262.350
+    performance_corpus_test.go:179: get one company ms samples=[0.279 0.082 0.12 0.069 0.064 0.085 0.063 0.062 0.062] median=0.069 max=0.279
+    performance_corpus_test.go:179: snapshot all ms samples=[138.599 171.323 115.646] median=138.599 max=171.323
+    performance_corpus_test.go:179: save company revision ms samples=[12.952 9.753 13.999 9.032 10.939] median=10.939 max=13.999
+    performance_corpus_test.go:217: sqlite+wal=44974872 bytes
+=== RUN   TestPerformanceCorpus/95050
+    performance_corpus_test.go:159: entities=95050 versions=96027 seed=30.168530276s
+    performance_corpus_test.go:179: advanced exact ms samples=[1.362 1.149 0.864 0.992 1 1.085 1.056 1.026 1.062] median=1.056 max=1.362
+    performance_corpus_test.go:179: advanced common ms samples=[2324.206 2162.184 1972.782 1972.535 2296.219 2356.006 2153.683 2063.754 2165.835] median=2162.184 max=2356.006
+    performance_corpus_test.go:179: get one company ms samples=[0.3 0.085 0.069 0.062 0.099 0.063 0.086 0.062 0.06] median=0.069 max=0.300
+    performance_corpus_test.go:179: snapshot all ms samples=[846.491 863.53 833.355] median=846.491 max=863.530
+    performance_corpus_test.go:179: save company revision ms samples=[48.303 50.033 43.475 42.153 44.645] median=44.645 max=50.033
+    performance_corpus_test.go:217: sqlite+wal=421678472 bytes
+--- PASS: TestPerformanceCorpus (66.13s)
+    --- PASS: TestPerformanceCorpus/127 (0.15s)
+    --- PASS: TestPerformanceCorpus/9510 (6.58s)
+    --- PASS: TestPerformanceCorpus/10000 (5.48s)
+    --- PASS: TestPerformanceCorpus/95050 (53.91s)
+PASS
+ok  	corpodex/internal/store	66.154s

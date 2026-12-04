@@ -1,0 +1,4 @@
+OK English navigation; personal company name is unchanged
+OK Categories beyond first page visible and selectable without rendering all documents
+OK PDF viewer real page bytes, zoom, invalid page fallback and previous page
+OK Two rapid edits survive a delayed in-flight profile save

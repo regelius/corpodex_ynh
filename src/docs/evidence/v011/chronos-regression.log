@@ -1,0 +1,8 @@
+OK Custom selection combines entity families, independent of global records
+OK Click preview, double-click record and event-specific orbital context
+OK Vertical/horizontal/comparison retain exact membership, 45-event group paginated and fitted
+OK Cursor-centred zoom preserves anchor within one date unit
+OK Background panning keeps interval length and never edits events
+OK Mini-frise drag, synchronization, hide and server persistence
+OK Vertical scroll is native; weekly navigation follows first day of week
+OK Export uses exact filtered revisions and records every criterion

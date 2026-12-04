@@ -1,0 +1,64 @@
+name: Qualification des binaires Corpodex 0.1.1
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/v0.1.1']
+permissions:
+  contents: read
+jobs:
+  qualification-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain Go et SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          curl --fail --location --proto '=https' --retry 2 -o "$tmp/go.tar.gz" https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
+          echo "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840  $tmp/go.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/go.tar.gz" -C "$tmp"
+          echo "$tmp/go/bin" >> "$GITHUB_PATH"
+      - name: TypeScript epingle
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/cdx-ts" --ignore-scripts --no-fund --no-audit --save-exact typescript@5.8.3
+          echo "$RUNNER_TEMP/cdx-ts/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Outils de recette isolee
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx poppler-utils openssl python3-venv
+          sudo systemctl stop nginx || true
+          python3 -m venv "$RUNNER_TEMP/cdx-test"
+          "$RUNNER_TEMP/cdx-test/bin/pip" install playwright==1.57.0
+          "$RUNNER_TEMP/cdx-test/bin/python" -m playwright install --with-deps chromium
+          echo "$RUNNER_TEMP/cdx-test/bin" >> "$GITHUB_PATH"
+          browser=$("$RUNNER_TEMP/cdx-test/bin/python" -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          echo "CORPODEX_CHROMIUM=$browser" >> "$GITHUB_ENV"
+      - name: Compilation cible et tests
+        run: |
+          set -o pipefail
+          bash src/scripts/ci-build.sh 2>&1 | tee qualification.log
+      - name: Controle des hooks en bac a sable
+        run: |
+          set -euo pipefail
+          sudo env CORPODEX_TEST_BIN="$PWD/src/bin/corpodex-linux-amd64" python3 src/tests/dev6_package.py
+      - name: Assemblage du paquet candidat
+        run: bash src/scripts/build-package.sh
+      - name: Resultats et paquet candidat
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: corpodex-v0.1.1-a-qualifier
+          path: |
+            dist/
+            src/build-info/
+            src/bin/*.modules.txt
+            src/docs/evidence/v011/
+            qualification.log
+          if-no-files-found: error
+          retention-days: 30

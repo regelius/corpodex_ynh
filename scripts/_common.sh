@@ -76,26 +76,28 @@ if len(lines)!=2 or set(x.split()[-1] for x in lines if re.fullmatch(r'[0-9a-f]{
 PYTHON
     (cd "$src"; sha256sum --strict -c SHA256SUMS)
 }
-# Git transport may split large binary assets. Assemble only the exact expected
-# regular files in a private, root-owned temporary directory; verify the complete
-# compressed archives before copying or executing anything. Backups and restores
-# always use the reconstructed original archives, not the transport fragments.
-cdx_install_assets() (
-    set -e -o pipefail
-    local src=$1 f stage=''
-    [[ -d "$src" && ! -L "$src" ]] || ynh_die 'Package assets absent'
+# Require complete verified 0.1.1 archives, either supplied directly or reconstructed from distribution fragments.
+cdx_require_target_assets() {
+    local src=$1
+    [[ -d "$src" && ! -L "$src" && -f "$src/VERSION" && ! -L "$src/VERSION" && ! -e "$src/parts" && ! -L "$src/parts" ]] || ynh_die 'Corpodex 0.1.1 binaries not built; source checkout is not installable'
+    [[ "$(cat "$src/VERSION")" == '0.1.1' ]] || ynh_die 'Wrong Corpodex asset version'
+    cdx_verify_assets "$src"
+}
+# GitHub transport: reconstruct only exact, bounded release fragments in the package worktree.
+# Full tarball delivery keeps the unfragmented archives and uses the same validation.
+cdx_prepare_target_assets() {
+    local src=$1
+    cdx_target_assets=$src
     if [[ -e "$src/parts" || -L "$src/parts" ]]; then
-        [[ -d "$src/parts" && ! -L "$src/parts" ]] || ynh_die 'Unsafe asset parts directory'
+        [[ -d "$src" && ! -L "$src" && -d "$src/parts" && ! -L "$src/parts" ]] || ynh_die 'Unsafe asset parts directory'
         [[ ! -e "$src/corpodex-linux-amd64.tar.gz" && ! -L "$src/corpodex-linux-amd64.tar.gz" && ! -e "$src/corpodex-linux-arm64.tar.gz" && ! -L "$src/corpodex-linux-arm64.tar.gz" ]] || ynh_die 'Ambiguous asset format'
-        stage=$(mktemp -d "$install_dir/.assets.XXXXXX")
-        trap 'rm -rf -- "$stage"' EXIT
-        python3 - "$src" "$stage" <<'PYTHON'
-import hashlib, os, pathlib, stat, sys
+        cdx_target_assets=$(mktemp -d "$src/.prepared.XXXXXX")
+        if ! python3 - "$src" "$cdx_target_assets" <<'PYTHON'
+import os, pathlib, stat, sys
 src, dest = map(pathlib.Path, sys.argv[1:])
 parts = src / 'parts'
-# These constants refer to the unchanged, verified dev.14 release archives.
-layout = {'amd64': (15, 11648604), 'arm64': (14, 10757025)}
-chunk_size = 786432
+layout = {'amd64': (5, 11650192), 'arm64': (5, 10759054)}
+chunk_size = 2400000
 expected = {f'{a}-{i:02}.part' for a,(count,_) in layout.items() for i in range(1,count+1)}
 if {p.name for p in parts.iterdir()} != expected:
     raise SystemExit('Missing or unexpected asset part')
@@ -109,26 +111,37 @@ def read_regular(p, expected_size):
         if len(data) != expected_size:
             raise SystemExit('Asset part changed during read')
         return data
-# SHA256SUMS remains the original two-archive manifest.
-manifest = read_regular(src / 'SHA256SUMS', 188)
-(dest / 'SHA256SUMS').write_bytes(manifest)
+for name,size in [('SHA256SUMS',188),('VERSION',6)]:
+    (dest/name).write_bytes(read_regular(src/name,size))
 for arch,(count,total) in layout.items():
-    with (dest / f'corpodex-linux-{arch}.tar.gz').open('xb') as f:
+    with (dest/f'corpodex-linux-{arch}.tar.gz').open('xb') as f:
         for i in range(1,count+1):
-            size = min(chunk_size, total - (i-1)*chunk_size)
-            if size <= 0:
-                raise SystemExit('Invalid part layout')
-            f.write(read_regular(parts / f'{arch}-{i:02}.part', size))
+            f.write(read_regular(parts/f'{arch}-{i:02}.part', min(chunk_size,total-(i-1)*chunk_size)))
         f.flush(); os.fsync(f.fileno())
 PYTHON
-        src=$stage
+        then
+            rm -rf -- "$cdx_target_assets"
+            ynh_die 'Asset reconstruction failed'
+        fi
     fi
-    cdx_verify_assets "$src"
+    cdx_require_target_assets "$cdx_target_assets"
+}
+cdx_cleanup_target_assets() {
+    local src=$1
+    if [[ "$cdx_target_assets" == "$src"/.prepared.* && -d "$cdx_target_assets" && ! -L "$cdx_target_assets" ]]; then
+        rm -rf -- "$cdx_target_assets"
+    fi
+}
+cdx_install_assets() (
+    set -e -o pipefail
+    local src=$1 f
+    cdx_require_target_assets "$src"
     install -d -o root -g "$app" -m 0750 "$install_dir/assets"
-    for f in SHA256SUMS corpodex-linux-amd64.tar.gz corpodex-linux-arm64.tar.gz; do
+    for f in VERSION SHA256SUMS corpodex-linux-amd64.tar.gz corpodex-linux-arm64.tar.gz; do
         install -o root -g "$app" -m 0640 "$src/$f" "$install_dir/assets/$f"
     done
     cdx_select_binary "$install_dir/assets"
+    [[ "$(cdx_as_app "$binary" -version)" == '0.1.1' ]] || ynh_die 'Executable version mismatch'
 )
 
 cdx_stop() {

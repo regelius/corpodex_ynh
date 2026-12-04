@@ -1,7 +1,9 @@
-# Paquet technique dev.14
+# Instantané source unifié 0.1.1 — 4 décembre 2026
 
-Paquet issu de la même archive autonome que le dépôt `regelius/corpodex` (SHA-256 `1ed8297b6a9509ba87a0b3e7b283bdaa8da269e88f579c33a5e515c34f9d5a02`). Les deux archives statiques sont vérifiées par `assets/SHA256SUMS`.
+Base exacte : `regelius/corpodex` commit `2a25074b03426028e03ddec3e2e1e068a397999b` et `regelius/corpodex_ynh` commit `fa154a3097592fd2b255ec652556e23fa7ea9a35`. Les commentaires ZIP et CRC ont été contrôlés. Les deux archives binaires d'origine reconstituées ont satisfait les SHA-256 d'origine. Le binaire AMD64 historique s'identifie comme `0.1.0-dev.14` et sert uniquement à la recette locale de l'interface et aux tests de migration futurs.
 
-Dépôt privé de développement. Aucun déploiement sur un serveur réel ; qualification native Debian 12/YunoHost et audit intégral en attente. L'accès au dépôt par le serveur nécessite une méthode autorisée ou une publication future explicitement approuvée. Aucun catalogue personnalisé.
+La livraison autonome a été assemblée localement puis préparée pour publication GitHub. Paquet 0.1.1~ynh1 avec deux binaires statiques nouvellement compilés. Archive autonome récupérée SHA-256 `1ed8297b6a9509ba87a0b3e7b283bdaa8da269e88f579c33a5e515c34f9d5a02`, 438 entrées de manifeste vérifiées, 11 archives amont contrôlées. Go test/vet et TypeScript réussis, AMD64 exécuté, ARM64 cross-compilé. Voir `docs/qualification-v011/` et `src/docs/RAPPORT_ETAT.md`. Aucune CI distante, aucun déploiement ni audit complet.
 
-Révision de distribution `~ynh2` : les 29 fragments reproduisent exactement les deux archives originales (SHA-256 inchangés). Le hook assemble et vérifie avant exécution. Le moteur reste dev.14. Aucun accès public modifié ; recette native toujours non exécutée.
+
+## Distribution GitHub
+Les archives AMD64 et ARM64 de la livraison 0.1.1 sont transportées en cinq fragments chacune dans `assets/parts/`. Les hooks réassemblent les octets et vérifient les SHA-256 originaux avant toute modification du service ; la sauvegarde et la restauration utilisent les archives complètes installées. La version du moteur est inchangée. Le dépôt contient les sources correspondantes, les tests et le recueil PDF. Les entrées volumineuses de reconstruction autonome (onze archives amont, compilateur), la fixture binaire historique et les captures de preuves historiques sont conservées dans le paquet autonome local, non dupliquées dans Git. La CI connectée récupère la fixture au commit dev.14 immuable et vérifie son SHA-256. Aucune recette native ni CI distante validée à ce stade.

@@ -1,0 +1,30 @@
+OK Document lie a deux fiches de chacun des cinq types et ancien rattachement conserve
+OK Types de liens et unicite du rattachement contact proteges
+OK Recherche et export de la seconde entreprise retrouvent le document et son original
+OK Suppression protegee par associations actuelles puis historiques
+OK Deux historiques desactives par defaut
+OK Historique des recherches opt-in, dedoublonnage et ordre
+OK Historiques entre sessions, protection contre ecrasement par profil
+OK Validation des entrees et effacement independant
+OK Purge definitive efface la fiche de son historique prive
+OK ZIP v6 : relation historique de mauvais type refusee avant publication
+OK Archive v6 : liens multiples, historiques et groupes restaures
+OK Migration reelle dev8 vers schema 5 et restauration ZIP v4 sans modification des anciennes fiches
+OK Workspace: contexte, widgets, apparence, formats et modules dans le profil serveur partagé
+OK Conflit de révision entre deux sessions
+OK Validation des réglages et refus des valeurs malformées
+OK Création atomique de la fiche et du fichier avec première version cohérente
+OK Aucun document vide ou blob orphelin après quatre refus
+OK Remplacement avec révision périmée refusé sans changement
+OK Remplacement atomique : anciennes versions documentaires inchangées
+OK Déduplication physique et métriques de stockage vérifiées
+OK La limite configurable protège aussi l’ancienne route de versionnement
+OK Erreur SQL injectee : nettoyage des nouveaux blobs sur les deux routes, blobs references preserves
+OK Archive portable v5 conserve profils, versions et contenus
+OK Réinitialisation de présentation : données et fichiers inchangés
+OK Intégrité SQLite et documentaire après les essais
+OK Fusion : revisions fractionnaires, textuelles, absentes ou perimees refusees sans mutation
+OK Statuts composites des actions refuses en creation et modification
+OK Report de rappel : minutes entieres dans les bornes, aucune modification du statut
+OK Reprise reelle dev.9 vers dev.10 sans changement de schema ni perte de donnees
+OK Archive portable dev.9 v5 restauree en dev.10 avec historique et document

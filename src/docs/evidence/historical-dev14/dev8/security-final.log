@@ -1,0 +1,9 @@
+OK JSON duplique, revision fractionnaire, valeur multitypee et statut composite refuses
+OK Reconnexion meme navigateur : session anterieure revoquee
+OK Trois flux SSE simultanes par session, quatrieme refuse
+OK Notification SSE apres changement de profil
+OK Vues nommees validees, options et coordonnees invalides refusees
+OK Libelles lies a la coordonnee exacte, historique intact, anciennes requetes compatibles
+OK Seuils descriptifs d inactivite valides
+OK Restauration des vues, positions et libelles nommes
+OK Limitation des connexions anonymes independante de la reauthentification proprietaire

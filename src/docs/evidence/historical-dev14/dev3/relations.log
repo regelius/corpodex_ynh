@@ -1,0 +1,19 @@
+OK Migration réelle du binaire dev.2 vers schéma 3, données inchangées
+OK Réaffectation d’un contact sans réécriture de l’entreprise historique
+OK Doublons indicatifs par SIREN, aucune fusion automatique
+OK Relations dirigées explicites, boucle refusée
+OK Transmission déclarée de la version 1, version 2 courante distincte et événement automatique
+OK Version inexistante, suppression et altération de transmission refusées
+OK Fusion sans choix explicite ou avec révision obsolète refusée sans changement
+OK Fusion transactionnelle : liens transférés, notes réunies, versions et identifiants conservés, relation dupliquée et boucle éliminées
+OK Fiche absorbée protégée contre modification, réactivation et nouveaux liens
+OK Portabilité v3 inclut relations, versions transmises et journal de fusion
+OK Archive v3 à transmission invalide refusée sans restauration partielle
+OK Restauration v3 puis annulation réelle de la fusion dans une autre instance
+OK Annulation ciblée restitue les relations et fiches sans effacer l’historique
+OK Fusion de contacts : rattachement explicite, coordonnées dédupliquées, événement unique
+OK Annulation bloquée après une nouvelle dépendance
+OK Annulation bloquée après modification d’un élément transféré
+OK Rattachement incompatible avec une annonce et son historique refusé
+OK Lien de mauvais type détecté malgré des clés étrangères valides ; protection et reprise
+OK Nouvelles routes privées et intégrité finale

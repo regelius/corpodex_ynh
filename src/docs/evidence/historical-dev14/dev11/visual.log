@@ -1,0 +1,8 @@
+OK Visual PDF is authenticated
+OK Page rasterized in restricted worker, valid bounded PNG with visible text
+OK Out-of-range, fractional and missing pages refused
+OK Invalid new version does not affect old rendering or original bytes
+OK Non-PDF cannot enter PDF renderer
+OK Temporary sandbox roots cleaned
+OK Render denied when sandbox cannot be activated
+OK Direct host invocation denied

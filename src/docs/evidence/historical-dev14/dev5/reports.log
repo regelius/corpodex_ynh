@@ -1,0 +1,9 @@
+OK Exports prives et CSRF
+OK PDF lisible par Poppler, selection et accents preserves
+OK XLSX valide, formule potentielle conservee comme texte, selection exacte
+OK Revision obsolete et doublon refuses
+OK ZIP fiche autonome : portee, versions, fichiers, transmission, manifeste et HTML neutralise
+OK Fiche PDF lisible
+OK Fiche contact : historique propre sans copie de la fiche entreprise
+OK Fiche chiffrable, decryptage et manifeste verifies
+OK Refus export de fichier original altere

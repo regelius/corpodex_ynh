@@ -1,0 +1,11 @@
+?   	corpodex/cmd/corpodex	[no test files]
+ok  	corpodex/internal/acquisition	0.026s
+ok  	corpodex/internal/auth	0.028s
+ok  	corpodex/internal/deployment	0.022s
+ok  	corpodex/internal/document	0.193s
+?   	corpodex/internal/driver	[no test files]
+ok  	corpodex/internal/portablecrypt	2.343s
+ok  	corpodex/internal/report	0.013s
+ok  	corpodex/internal/server	1.875s
+ok  	corpodex/internal/store	0.253s
+?   	corpodex/web	[no test files]

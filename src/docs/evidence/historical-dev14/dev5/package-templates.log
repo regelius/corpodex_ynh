@@ -1,0 +1,6 @@
+nginx: the configuration file /tmp/cdx-pkg-exs3sewc/nginx.conf syntax is ok
+nginx: configuration file /tmp/cdx-pkg-exs3sewc/nginx.conf test is successful
+OK Nginx et systemd : syntaxe des modeles /, pas de lancement
+nginx: the configuration file /tmp/cdx-pkg-exs3sewc/nginx.conf syntax is ok
+nginx: configuration file /tmp/cdx-pkg-exs3sewc/nginx.conf test is successful
+OK Nginx et systemd : syntaxe des modeles /corpodex, pas de lancement

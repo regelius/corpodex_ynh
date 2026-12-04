@@ -1,0 +1,24 @@
+go1.27.4.linux-amd64.tar.gz: OK
+OK github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+OK golang.org/x/crypto v0.59.0
+OK github.com/dustin/go-humanize v1.1.0
+OK github.com/mattn/go-isatty v0.0.24
+OK github.com/ncruces/go-strftime v1.1.0
+OK modernc.org/libc v1.80.1
+OK modernc.org/mathutil v1.7.1
+OK modernc.org/memory v1.12.1
+OK modernc.org/sqlite v1.63.0
+OK golang.org/x/sys v0.50.0
+OK github.com/google/uuid v1.6.0
+?   	corpodex/cmd/corpodex	[no test files]
+ok  	corpodex/internal/acquisition	0.005s
+ok  	corpodex/internal/auth	0.003s
+ok  	corpodex/internal/deployment	0.003s
+ok  	corpodex/internal/document	0.039s
+?   	corpodex/internal/driver	[no test files]
+ok  	corpodex/internal/portablecrypt	0.912s
+ok  	corpodex/internal/report	0.015s
+ok  	corpodex/internal/server	0.822s
+ok  	corpodex/internal/store	0.177s
+?   	corpodex/web	[no test files]
+Offline build successful: /tmp/cdx10-audit-build
