@@ -27,7 +27,7 @@ Les documents suivants se trouvent dans `docs/development/`, à l'exception d'`A
 | [DESIGN.md](DESIGN.md) | Identité graphique et ergonomie | Validé |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture technique | Validé |
 | [SECURITY.md](SECURITY.md) | Sécurité et suivi des audits | Validé |
-| `BACKLOG.md` | Demandes, anomalies et améliorations | À créer |
+| [BACKLOG.md](BACKLOG.md) | Demandes, anomalies et améliorations | Validé |
 | `ROADMAP.md` | Feuille de route | À créer |
 | `STATUS.md` | État du chantier et point de reprise | À créer |
 | `CHANGELOG.md` | Historique des versions | À créer |

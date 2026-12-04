@@ -171,9 +171,11 @@ Les nouvelles installations ne doivent contenir aucune donnée de démonstration
 
 Les fonctionnalités de l'ancienne interface restent accessibles par les outils avancés tant qu'aucune décision contraire n'a été validée.
 
-Chronos, Constellation, Agenda, Campagnes, Statistiques et les autres fonctionnalités historiques doivent être réexaminés selon leur utilité dans le Répertoire.
+La suppression de Chronos, Constellation, Agenda et Campagnes est validée (D229). Les Statistiques avancées sont à conserver (D230).
 
-Leur suppression ou leur réintégration ne peut être décidée unilatéralement.
+Ces décisions définissent les objectifs des travaux à venir et ne signifient pas que les suppressions ont déjà été réalisées. Les données existantes ainsi que la chronologie et les échanges planifiés du Répertoire doivent être préservés.
+
+Les autres fonctionnalités historiques doivent être réexaminées selon leur utilité dans le Répertoire. Leur suppression ou leur réintégration ne peut être décidée unilatéralement.
 
 ## Maintenance
 

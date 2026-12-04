@@ -44,6 +44,8 @@ Registre consolidé et validé par le propriétaire le 5 décembre 2026. Cette d
 | D226 | Arrêt immédiat du développement en cas de blocage empêchant la livraison. | Active |
 | D227 | Maintenance du référentiel documentaire par l'agent conformément à AGENTS.md. | Active |
 | D228 | Audit exhaustif avant la qualification finale de la v1.0.0 et en cas d'évolution majeure affectant la sécurité ; contrôles proportionnés aux modifications pour les versions intermédiaires (SEC07). | Active |
+| D229 | Suppression des modules historiques Chronos, Constellation, Agenda et Campagnes (FCT-001 à FCT-004), validée le 5 décembre 2026. | Active |
+| D230 | Conservation des Statistiques avancées (FCT-005), validée le 5 décembre 2026. | Active |
 
 Les spécifications détaillées sont conservées dans les documents de référence correspondants. Voir également [VISION.md](VISION.md), [AGENTS.md](../../AGENTS.md) et [README.md](../../README.md).
 
@@ -57,7 +59,7 @@ Les exigences incompatibles doivent être soumises au propriétaire pour arbitra
 | --- | --- | --- |
 | D185 — Dépôts GitHub séparés | Remplacée | D223 — Dépôt GitHub unique |
 
-Le réexamen des autres décisions historiques sera réalisé lors de la définition des spécifications concernées. L'abandon du Bureau comme orientation de développement ne vaut pas annulation automatique de Chronos, Constellation ou des autres fonctionnalités historiques.
+Le réexamen des autres décisions historiques sera réalisé lors de la définition des spécifications concernées. Les arbitrages D229 et D230 fixent désormais le devenir de Chronos, Constellation, Agenda, Campagnes et Statistiques. Les exigences historiques propres aux quatre modules à retirer ne constituent plus des objectifs de développement ; leurs exigences transversales et les données existantes restent à préserver selon les spécifications en vigueur. Les autres fonctionnalités historiques restent à réexaminer.
 
 ## 5. Maintenance
 
