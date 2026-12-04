@@ -21,7 +21,7 @@ Les documents suivants se trouvent dans `docs/development/`, à l'exception d'`A
 | --- | --- | --- |
 | [AGENTS.md](../../AGENTS.md) | Règles de développement | Validé |
 | [INDEX.md](INDEX.md) | Index documentaire | Validé |
-| `VISION.md` | Objectifs et philosophie | À créer |
+| [VISION.md](VISION.md) | Objectifs et philosophie | Validé |
 | `DECISIONS.md` | Historique des décisions | À créer |
 | `SPECIFICATIONS.md` | Cahier des charges vivant | À créer |
 | `DESIGN.md` | Identité graphique et ergonomie | À créer |
