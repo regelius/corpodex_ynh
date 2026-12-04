@@ -1,0 +1,3 @@
+# Qualification locale 0.2.0
+
+Les journaux ont été conservés tels qu'exécutés. `regression.log` s'arrête sur l'ancienne assertion de page d'accueil `app.js`, attendue après le changement d'interface ; `regression2.log` reprend à cette étape, avec l'assertion adaptée au Répertoire, contrôle de l'ancienne interface et suites suivantes. Les deux binaires finaux intègrent le correctif de largeur de l'en-tête. Les fichiers `recipe-hooks-final.log` et `recipe-fragments.log` correspondent respectivement aux tarballs directs et aux fragments exacts du dépôt. Les tests navigateur utilisent un pont HTTP vers le binaire réel car la navigation directe vers une adresse locale est interdite par l'environnement. Aucun test natif YunoHost ou ARM64 n'est revendiqué.

@@ -3,8 +3,8 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../..";pwd)
 cd "$ROOT"
 # No package if the actual new build was not produced. No deployment here.
-[[ -f assets/VERSION && $(cat assets/VERSION) == '0.1.1' ]]
-[[ -x src/bin/corpodex-linux-amd64 && $(src/bin/corpodex-linux-amd64 -version) == '0.1.1' ]]
+[[ -f assets/VERSION && $(cat assets/VERSION) == '0.2.0' ]]
+[[ -x src/bin/corpodex-linux-amd64 && $(src/bin/corpodex-linux-amd64 -version) == '0.2.0' ]]
 (cd assets; sha256sum --strict -c SHA256SUMS)
 mkdir -p dist
 work=$(mktemp -d);trap 'rm -rf -- "$work"' EXIT
@@ -22,6 +22,6 @@ for n in dependencies toolchain; do
 done
 # Preserve reproducible dependency inputs but no caches or user data.
 (cd "$work/corpodex_ynh"; find . -type f ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 sha256sum > "$work/SHA256SUMS.release"; mv "$work/SHA256SUMS.release" SHA256SUMS.release)
-name=Corpodex_v0.1.1~ynh1.tar.gz
+name=Corpodex_v0.2.0~ynh1.tar.gz
 tar --exclude='*/__pycache__' --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 -C "$work" -czf "dist/$name" corpodex_ynh
 (cd dist; sha256sum "$name" > "$name.sha256")

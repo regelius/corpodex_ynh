@@ -47,7 +47,7 @@ def check(prefix,browser_check=None):
     page,headers=req(prefix+'/');assert 'no-store' in headers['cache-control'] and 'frame-ancestors' in headers['content-security-policy'] and 'max-age' in headers['strict-transport-security'];assert b'login.js' in page
     req(prefix+'/login.js');req(prefix+'/api/v1/login','POST',{'username':'owner','password':PASS},status=403,extra={'Origin':'https://evil.example.org'})
     _,headers=req(prefix+'/api/v1/login','POST',{'username':'owner','password':PASS});v=headers['set-cookie'];assert 'Secure' in v and 'HttpOnly' in v and 'Path='+prefix+'/' in v and 'SameSite=Strict' in v,v;cookie=v.split(';')[0]
-    csrf=json.loads(req(prefix+'/api/v1/session')[0])['csrf'];page,_=req(prefix+'/');assert b'app.js' in page;req(prefix+'/app.js');req(prefix+'/api/v1/companies','POST',{'name':'bad csrf'},status=403,extra={'X-CSRF-Token':'wrong'});print('OK Nginx TLS '+(prefix or '/')+' : origine, hote, cookies, ressources, session, CSP et CSRF',flush=True)
+    csrf=json.loads(req(prefix+'/api/v1/session')[0])['csrf'];page,_=req(prefix+'/');assert b'repertoire.js' in page;req(prefix+'/repertoire.js');req(prefix+'/repertoire.css');legacy,_=req(prefix+'/?legacy=1');assert b'app.js' in legacy;req(prefix+'/app.js');req(prefix+'/api/v1/companies','POST',{'name':'bad csrf'},status=403,extra={'X-CSRF-Token':'wrong'});print('OK Nginx TLS '+(prefix or '/')+' : origine, hote, cookies, ressources, session, CSP et CSRF',flush=True)
     c=conn()
     try:
      c.request('GET',prefix+'/api/v1/stream',headers={'Host':host,'Cookie':cookie});r=c.getresponse();assert r.status==200 and r.getheader('Content-Type').startswith('text/event-stream');assert r.readline()==b'event: ready\n';assert r.readline()==b'data: {}\n';assert r.readline()==b'\n'

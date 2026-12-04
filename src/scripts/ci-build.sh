@@ -21,8 +21,9 @@ print('All 11 pinned module versions and canonical sums match')
 PY
 go list -m -json all > build-info/modules.json
 cp go.mod go.sum build-info/
+node --check web/repertoire.js
 bash scripts/build-target.sh
-[[ $(bin/corpodex-linux-amd64 -version) == 0.1.1 ]]
+[[ $(bin/corpodex-linux-amd64 -version) == 0.2.0 ]]
 for arch in amd64 arm64; do
  file "bin/corpodex-linux-$arch"
  if readelf -l "bin/corpodex-linux-$arch" | grep 'INTERP' > /dev/null; then exit 1; fi
@@ -40,26 +41,42 @@ python3 tests/browser_v011.py
 python3 tests/browser_dev14_workspace.py
 # Exact prior binary only as historical fixture, never as the new release.
 if [[ ! -f fixtures/dev14/corpodex-linux-amd64.tar.gz ]]; then
-  python3 - <<'PYFIXTURE'
+ python3 - <<'PYFIXTURE'
 import pathlib,urllib.request
 p=pathlib.Path('fixtures/dev14/corpodex-linux-amd64.tar.gz')
 root='https://raw.githubusercontent.com/regelius/corpodex_ynh/fa154a3097592fd2b255ec652556e23fa7ea9a35/assets/parts/'
 with p.open('xb') as out:
  for i in range(1,16):
-  with urllib.request.urlopen(root+f'amd64-{i:02}.part', timeout=60) as r:
-   data=r.read(786433)
-   if len(data)!=min(786432,11648604-(i-1)*786432): raise SystemExit('Invalid fixture fragment')
-   out.write(data)
+  with urllib.request.urlopen(root+f'amd64-{i:02}.part',timeout=60) as f: b=f.read(786433)
+  assert len(b)==min(786432,11648604-(i-1)*786432)
+  out.write(b)
 PYFIXTURE
 fi
 (cd fixtures/dev14; sha256sum --strict -c SHA256SUMS)
 old=$(mktemp -d);trap 'rm -rf -- "$old"' EXIT
 tar -xzf fixtures/dev14/corpodex-linux-amd64.tar.gz -C "$old"
 [[ $("$old/corpodex" -version) == '0.1.0-dev.14' ]]
-python3 tests/v011_migration.py "$old/corpodex"
-# Only an isolated connected build may replace committed transport fragments with freshly built archives.
+python3 tests/v011_migration.py "$old/corpodex" 0.2.0
+# Exact 0.1.1 release, retained as migration fixture only.
+old011="$old/v011"
+mkdir -p "$old011"
+python3 - "$old011" <<'PYOLD'
+import pathlib,urllib.request,hashlib,sys
+p=pathlib.Path(sys.argv[1])/'old.tar.gz'
+root='https://raw.githubusercontent.com/regelius/corpodex_ynh/8b7c567adc7a30a2a69b44eda25ee6e4ecc96315/assets/parts/'
+with p.open('xb') as out:
+ for i in range(1,6):
+  with urllib.request.urlopen(root+f'amd64-{i:02}.part',timeout=60) as f: b=f.read(2400001)
+  assert len(b)==min(2400000,11650192-(i-1)*2400000)
+  out.write(b)
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='5990e3b395fe253a1aedc39d787299cea5373958eeec410823bf8b27d14851ea'
+PYOLD
+tar -xzf "$old011/old.tar.gz" -C "$old011"
+[[ $("$old011/corpodex" -version) == 0.1.1 ]]
+CORPODEX_OLD_BIN="$old011/corpodex" python3 tests/repertoire_api.py
+python3 tests/repertoire_browser.py
 if [[ -d ../assets/parts ]]; then
- [[ "${GITHUB_ACTIONS:-}" == true ]] || { echo 'Use a disposable CI checkout for replacement of Git transport assets' >&2; exit 2; }
+ [[ "${GITHUB_ACTIONS:-}" == true ]] || { echo 'Disposable CI checkout required' >&2; exit 2; }
  rm -rf -- ../assets/parts
 fi
 python3 scripts/package-assets.py

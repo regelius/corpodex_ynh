@@ -1,8 +1,8 @@
-name: Qualification des binaires Corpodex 0.1.1
+name: Qualification des binaires Corpodex 0.2.0
 on:
   workflow_dispatch:
   push:
-    branches: ['release/v0.1.1']
+    branches: ['release/v0.2.0']
 permissions:
   contents: read
 jobs:
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends nginx poppler-utils openssl python3-venv
           sudo systemctl stop nginx || true
           python3 -m venv "$RUNNER_TEMP/cdx-test"
-          "$RUNNER_TEMP/cdx-test/bin/pip" install playwright==1.57.0
+          "$RUNNER_TEMP/cdx-test/bin/pip" install playwright==1.57.0 Pillow==12.0.0 openpyxl==3.1.5
           "$RUNNER_TEMP/cdx-test/bin/python" -m playwright install --with-deps chromium
           echo "$RUNNER_TEMP/cdx-test/bin" >> "$GITHUB_PATH"
           browser=$("$RUNNER_TEMP/cdx-test/bin/python" -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
@@ -53,12 +53,13 @@ jobs:
       - name: Resultats et paquet candidat
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: corpodex-v0.1.1-a-qualifier
+          name: corpodex-v0.2.0-a-qualifier
           path: |
             dist/
             src/build-info/
             src/bin/*.modules.txt
             src/docs/evidence/v011/
+            docs/qualification-v020/
             qualification.log
           if-no-files-found: error
           retention-days: 30

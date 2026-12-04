@@ -5,6 +5,7 @@ set -e -o pipefail
 cdx_validate_context
 # Reject a source checkout or invalid assets before stopping or touching the instance.
 cdx_prepare_target_assets ../assets
+trap 'cdx_cleanup_target_assets ../assets' EXIT
 cdx_stop
 cdx_permissions
 # The automatic safety backup may be older than the last write. Take a final snapshot after stopping.

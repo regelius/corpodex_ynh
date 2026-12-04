@@ -8,7 +8,7 @@ ynh_restore "$install_dir"
 cdx_permissions
 cdx_require_target_assets "$install_dir/assets"
 cdx_select_binary "$install_dir/assets"
-[[ "$(cdx_as_app "$binary" -version)" == '0.1.1' ]] || ynh_die 'Executable version mismatch'
+[[ "$(cdx_as_app "$binary" -version)" == '0.2.0' ]] || ynh_die 'Executable version mismatch'
 source_snapshot="$PWD/corpodex-native"
 mode=$(cat "$PWD/corpodex-backup-mode")
 [[ "$mode" == ordinary || "$mode" == upgrade-safety ]] || ynh_die 'Backup marker invalid'

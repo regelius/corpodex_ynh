@@ -1,0 +1,37 @@
+bin/corpodex-linux-arm64: go1.27.4
+	path	corpodex/cmd/corpodex
+	mod	corpodex	(devel)	
+	dep	github.com/dustin/go-humanize	v1.1.0
+	=>	../../deps/go-humanize-1.1.0	(devel)	
+	
+	dep	github.com/google/uuid	v1.6.0
+	=>	../../deps/uuid-1.6.0	(devel)	
+	
+	dep	github.com/remyoudompheng/bigfft	v0.0.0-20230129092748-24d4a6f8daec
+	=>	../../deps/bigfft-24d4a6f8daece64d3c9a7660d4ee0974c4e31021	(devel)	
+	
+	dep	golang.org/x/crypto	v0.59.0
+	=>	../../deps/crypto-0.59.0	(devel)	
+	
+	dep	golang.org/x/sys	v0.50.0
+	=>	../../deps/sys-0.50.0	(devel)	
+	
+	dep	modernc.org/libc	v1.80.1
+	=>	../../deps/libc-v1.80.1	(devel)	
+	
+	dep	modernc.org/mathutil	v1.7.1
+	=>	../../deps/mathutil-v1.7.1	(devel)	
+	
+	dep	modernc.org/memory	v1.12.1
+	=>	../../deps/memory-v1.12.1	(devel)	
+	
+	dep	modernc.org/sqlite	v1.63.0
+	=>	../../deps/sqlite-v1.63.0	(devel)	
+	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0

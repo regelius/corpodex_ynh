@@ -236,7 +236,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if a == nil {
 			s.loginAsset(w, r)
 		} else {
-			if r.URL.Query().Get("legacy") == "1" { s.asset(w, r, "index.html") } else { s.asset(w, r, "repertoire.html") }
+			if r.URL.Query().Get("legacy") == "1" {
+				s.asset(w, r, "index.html")
+			} else {
+				s.asset(w, r, "repertoire.html")
+			}
 		}
 		return
 	}
@@ -288,15 +292,26 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "GET" {
 			s.writeMu.Lock()
 			defer s.writeMu.Unlock()
-			out, e := s.S.RepertoireTags()
-			if e != nil { errout(w,e) } else { js(w,200,out) }
+			o, e := s.S.RepertoireTags()
+			if e != nil {
+				errout(w, e)
+			} else {
+				js(w, 200, o)
+			}
 			return
 		}
 	case "repertoire/offer", "repertoire/apply", "repertoire/status", "repertoire/exchange":
 		if r.Method == "POST" {
-			o,e := readJSON(w,r)
-			if e == nil { o,e = s.S.Repertoire(strings.TrimPrefix(p,"repertoire/"),o) }
-			if e != nil { errout(w,e) } else { s.Notify(); js(w,200,o) }
+			o, e := readJSON(w, r)
+			if e == nil {
+				o, e = s.S.Repertoire(strings.TrimPrefix(p, "repertoire/"), o)
+			}
+			if e != nil {
+				errout(w, e)
+			} else {
+				s.Notify()
+				js(w, 200, o)
+			}
 			return
 		}
 	case "session/activity":

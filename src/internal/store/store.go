@@ -266,7 +266,9 @@ func decorate(k string, o Obj) {
 		o["done"] = Text(o, "status") == "Terminée"
 	}
 	if k == "companies" {
-		if Text(o, "pappers") == "" { delete(o, "pappers") }
+		if Text(o, "pappers") == "" {
+			delete(o, "pappers")
+		}
 		n := strings.Fields(Text(o, "name"))
 		lg := ""
 		for i, x := range n {
@@ -502,16 +504,21 @@ func (s *Store) SaveDocument(id string, o Obj, file DocumentFile) (Obj, error) {
 func (s *Store) Save(k, id string, o Obj) (Obj, error) { return s.saveRecord(k, id, o, nil) }
 func (s *Store) saveRecord(k, id string, o Obj, file *DocumentFile) (Obj, error) {
 	tx, e := s.DB.Begin()
-	if e != nil { return nil, e }
+	if e != nil {
+		return nil, e
+	}
 	defer tx.Rollback()
 	out, e := saveRecordTx(tx, k, id, o, file)
-	if e != nil { return nil, e }
-	if e = tx.Commit(); e != nil { return nil, e }
+	if e != nil {
+		return nil, e
+	}
+	if e = tx.Commit(); e != nil {
+		return nil, e
+	}
 	return out, nil
 }
 
-// saveRecordTx shares the original validation, versioning and indexing logic
-// with compound repertoire actions. The caller owns commit and rollback.
+// All compound writes share original validation and versioning.
 func saveRecordTx(tx *sql.Tx, k, id string, o Obj, file *DocumentFile) (Obj, error) {
 	sp, ok := Specs[k]
 	if !ok {

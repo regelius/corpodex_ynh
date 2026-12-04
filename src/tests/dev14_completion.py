@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory(prefix='cdx-dev14-completion-') as td:
   for query in ('before=-1','from=2025-02-31','from=2025-02-02&to=2025-01-01','id=bad'):c.req('journal/query?'+query,status=400)
   ok('Invalid journal filters and cursors rejected')
   prefs=c.req('preferences');defaults={'timeline':{'chrono':'horizontal','chronoScale':'week','chronoMini':'no'},'relations':{'graphLayout':'structured','graphDepth':'2'},'agenda':{'agendaMode':'list'},'statistics':{'statTab':'events','statTrendKind':'docs'}};c.req('preferences','PATCH',{**prefs,'moduleDefaults':defaults,'integrityFrequency':'daily','journalRetentionDays':'0'});p2=c.req('preferences');assert p2['moduleDefaults']==defaults and p2['integrityFrequency']=='daily';c.req('preferences','PATCH',{**p2,'moduleDefaults':{'timeline':{'chronoScale':'custom'}}},status=400);c.req('preferences','PATCH',{**p2,'journalRetentionDays':'1'},status=400);assert c.req('preferences')==p2;ok('Validated module defaults and retention scheduling persist independently')
-  assert c.req('session')['owner']=='owner';assert c.req('session')['releaseDate']==({'0.1.0-dev.14':'2026-12-02','0.1.1':'2026-12-04'}[c.req('session')['version']]);j=c.req('integrity/run','POST',{},status=202)
+  assert c.req('session')['owner']=='owner';assert c.req('session')['releaseDate']==({'0.1.0-dev.14':'2026-12-02','0.1.1':'2026-12-04','0.2.0':'2026-12-04'}[c.req('session')['version']]);j=c.req('integrity/run','POST',{},status=202)
   for _ in range(100):
    j=c.req('integrity/status')
    if j['state']!='running':break

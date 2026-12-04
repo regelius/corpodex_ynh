@@ -11,7 +11,6 @@ import (
 
 // Schema 4 adds explicit recruitment facts, structured remuneration and
 // recurrence metadata. Defaults do not invent facts for legacy records.
-// The additive pappers field keeps existing schema-5 records readable.
 var schema4Fields = map[string][]string{
 	"companies": {"pappers"},
 	"offers":    {"salaryNature"},

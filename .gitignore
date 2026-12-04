@@ -9,9 +9,3 @@ __pycache__/
 *.sqlite-*
 *.cdx
 /assets/corpodex-linux-*.tar.gz
-/assets/SHA256SUMS
-/assets/VERSION
-
-/assets/.prepared.*/
-
-/src/fixtures/dev14/corpodex-linux-amd64.tar.gz

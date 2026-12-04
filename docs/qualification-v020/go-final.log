@@ -1,0 +1,11 @@
+?   	corpodex/cmd/corpodex	[no test files]
+ok  	corpodex/internal/acquisition	(cached)
+ok  	corpodex/internal/auth	(cached)
+ok  	corpodex/internal/deployment	(cached)
+ok  	corpodex/internal/document	(cached)
+?   	corpodex/internal/driver	[no test files]
+ok  	corpodex/internal/portablecrypt	(cached)
+ok  	corpodex/internal/report	(cached)
+ok  	corpodex/internal/server	0.918s
+ok  	corpodex/internal/store	(cached)
+?   	corpodex/web	[no test files]

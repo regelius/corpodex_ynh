@@ -1,0 +1,13 @@
+OK Installation hook, independent owner, root-owned immutable binary, private data, no password in trace
+OK Native backup hook builds immutable consistent snapshot and resumes service
+OK Remove/reinstall retains data and original owner, no password reassignment
+OK Ordinary restore validates archive before replacing, retains previous data privately
+OK Corrupt snapshot rejected, existing data unchanged
+OK Failed upgrade rollback uses final stopped snapshot, preserving late writes
+OK Successful upgrade preserves state and releases rollback slot
+OK Change domain/path reconfigures backend and retains data
+OK Config diagnostic and rejected recovery confirmation
+OK Config recovery changes password, revokes sessions and retains data without exposing secret
+OK Both architecture assets have the expected ELF machine
+OK Remove hook only removes app-specific units/config; data retained
+12 controls passed; YunoHost/systemd helpers emulated, real target backend.
