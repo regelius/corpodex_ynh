@@ -221,7 +221,7 @@ func checkRecord(k string, o Obj) error {
 	for _, f := range sp.Multi {
 		if v, ok := o[f]; ok {
 			a, ok := v.([]any)
-			if !ok || len(a) > 1000 {
+			if !ok || (f != "tags" && len(a) > 1000) {
 				return errors.New("liste invalide")
 			}
 			seen := map[string]bool{}

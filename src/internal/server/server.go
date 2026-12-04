@@ -30,7 +30,7 @@ import (
 	"time"
 )
 
-const Version = "0.1.1"
+const Version = "0.2.0"
 
 type session struct {
 	CSRF, ID, Pending, RestoreWord string
@@ -236,7 +236,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if a == nil {
 			s.loginAsset(w, r)
 		} else {
-			s.asset(w, r, "index.html")
+			if r.URL.Query().Get("legacy") == "1" { s.asset(w, r, "index.html") } else { s.asset(w, r, "repertoire.html") }
 		}
 		return
 	}
@@ -244,8 +244,8 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		fail(w, 401, "authentification requise")
 		return
 	}
-	if p == "/app.js" {
-		s.asset(w, r, "app.js")
+	if p == "/app.js" || p == "/repertoire.js" || p == "/repertoire.css" {
+		s.asset(w, r, p[1:])
 		return
 	}
 	if !strings.HasPrefix(p, "/api/v1/") {
@@ -284,6 +284,21 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	switch p {
+	case "repertoire/tags":
+		if r.Method == "GET" {
+			s.writeMu.Lock()
+			defer s.writeMu.Unlock()
+			out, e := s.S.RepertoireTags()
+			if e != nil { errout(w,e) } else { js(w,200,out) }
+			return
+		}
+	case "repertoire/offer", "repertoire/apply", "repertoire/status", "repertoire/exchange":
+		if r.Method == "POST" {
+			o,e := readJSON(w,r)
+			if e == nil { o,e = s.S.Repertoire(strings.TrimPrefix(p,"repertoire/"),o) }
+			if e != nil { errout(w,e) } else { s.Notify(); js(w,200,o) }
+			return
+		}
 	case "session/activity":
 		if r.Method == "POST" {
 			js(w, 200, store.Obj{"ok": true})
