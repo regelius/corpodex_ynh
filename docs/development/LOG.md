@@ -7,3 +7,4 @@
 | 2026-12-05 | `VISION.md`, `INDEX.md` | Publication de la vision validée : orientation Répertoire depuis la v0.2.0, simplicité d'usage et objectif v1.0.0 stable ; actualisation de l'index. |
 | 2026-12-05 | `DECISIONS.md`, `INDEX.md` | Publication du registre validé D212 à D227 ; conservation des 211 décisions historiques, remplacement de D185 par D223 et actualisation de l'index. |
 | 2026-12-05 | `SPECIFICATIONS.md`, `INDEX.md` | Publication du cahier des charges vivant SPEC01 à SPEC13 validé, fondé sur le Répertoire v0.2.1 ; actualisation de l'index. |
+| 2026-12-05 | `DESIGN.md`, `INDEX.md` | Publication du référentiel graphique et ergonomique validé, fondé sur le Répertoire ; actualisation de l'index. |
