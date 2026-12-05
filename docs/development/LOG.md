@@ -23,3 +23,4 @@
 | 2026-12-05 | `SECURITY.md` | Publication du référentiel de sécurité condensé validé ; renvois vers les documents de référence et conservation du suivi des audits. |
 | 2026-12-05 | `BACKLOG.md` | Publication du registre condensé validé ; conservation des onze références et de leurs statuts, renvois vers SPEC13, SPEC11 et SEC07. |
 | 2026-12-05 | `ROADMAP.md` | Publication de la feuille de route condensée validée ; maintien des quatre phases et renvois vers le backlog et les procédures. |
+| 2026-12-05 | `STATUS.md` | Création de la photographie du chantier validée ; version applicative de référence, état, blocages et point de reprise. |
