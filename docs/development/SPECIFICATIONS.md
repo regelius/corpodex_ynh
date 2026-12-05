@@ -1,186 +1,108 @@
 # SPECIFICATIONS.md — Corpodex
 
-## SPEC01 — Organisation générale
+## SPEC01 — Organisation
 
-L'interface principale de Corpodex repose sur cinq espaces :
+Cinq espaces : Accueil, Annonces, Sociétés, Recruteurs, Chronologie.
 
-- Accueil.
-- Annonces.
-- Sociétés.
-- Recruteurs.
-- Chronologie.
+Accueil : synthèse de l'activité, candidatures, dernières annonces, derniers échanges et prochaines échéances.
 
-L'accueil présente une synthèse de l'activité, des candidatures, des dernières annonces, des derniers échanges et des prochaines échéances.
-
-Les différentes entités sont liées entre elles et accessibles depuis leur contexte d'utilisation.
+Entités liées et accessibles contextuellement.
 
 ## SPEC02 — Annonces
 
-L'annonce constitue le point d'entrée principal du suivi des opportunités professionnelles.
+Création :
 
-Sa création repose sur les informations suivantes :
+- Obligatoire : titre du poste, société, texte intégral.
+- Facultatif : dates de publication et de candidature, source.
 
-- Titre du poste.
-- Société.
-- Texte intégral de l'annonce.
-- Date de publication facultative.
-- Date de candidature facultative.
-- Source facultative.
+Sources : Internet, téléphone-recruteur, téléphone-entreprise.
 
-La société est créée ou réutilisée automatiquement. Une candidature est associée lorsqu'une date de candidature est renseignée.
+Création ou réutilisation automatique de la société. Association d'une candidature si sa date est renseignée.
 
-La provenance peut être Internet, un appel téléphonique d'un recruteur ou un appel téléphonique d'une entreprise.
-
-La fiche d'annonce rassemble son contenu original, les informations de candidature, les échanges, les interlocuteurs et les documents associés.
+Fiche : contenu original, candidature, échanges, interlocuteurs et documents.
 
 ## SPEC03 — Sociétés
 
-Le répertoire des sociétés s'enrichit automatiquement lors de la saisie des annonces.
+Répertoire alimenté automatiquement par les annonces.
 
-Chaque carte société est intégralement cliquable, sans bouton de consultation redondant.
+Informations complémentaires : Pappers, secteur, SIRET, site Internet, adresse, code postal, ville et étiquettes.
 
-La fiche peut être complétée avec les informations suivantes :
+Quatre rubriques : annonces, interlocuteurs, échanges et notes.
 
-- Lien Pappers.
-- Secteur d'activité.
-- SIRET.
-- Site Internet.
-- Adresse, code postal et ville.
-- Étiquettes.
+Coordonnées individuelles exclusivement dans les contacts.
 
-Elle centralise quatre ensembles : annonces, interlocuteurs, échanges et notes.
-
-Les coordonnées individuelles sont gérées dans les fiches contacts et non dans le formulaire de complément de la société.
+Ergonomie : voir DESIGN.md.
 
 ## SPEC04 — Contacts
 
-Les contacts représentent les interlocuteurs professionnels.
+Identité, téléphones, adresses électroniques, LinkedIn et informations associées.
 
-Ils peuvent être créés directement lors de l'enregistrement d'un échange ou sélectionnés parmi les contacts existants.
-
-Leur fiche conserve leur identité, leurs coordonnées téléphoniques et électroniques, leur profil LinkedIn et les informations associées.
-
-Le rattachement des contacts doit préserver l'historique des relations et des échanges.
+Création ou sélection d'un contact depuis un échange. Préservation de l'historique des rattachements et relations.
 
 ## SPEC05 — Recruteurs
 
-Les recruteurs disposent d'un répertoire dédié, reposant sur le modèle commun des sociétés et des contacts.
+Répertoire dédié utilisant le modèle commun sociétés/contacts.
 
-Les informations disponibles sont :
+Informations : cabinet, site Internet, nom, prénom, téléphone, courriel, notes et notation facultative de 1 à 5.
 
-- Entreprise ou cabinet de recrutement.
-- Site Internet.
-- Nom et prénom.
-- Téléphone et adresse électronique.
-- Notes.
-- Notation facultative de 1 à 5.
-
-Un recruteur peut être créé directement depuis une annonce.
-
-Les annonces transmises par chaque recruteur sont accessibles depuis sa fiche. Le cabinet de recrutement reste distinct de l'employeur concerné par l'annonce.
+Création depuis une annonce. Consultation des annonces transmises. Distinction entre cabinet et employeur.
 
 ## SPEC06 — Candidatures
 
-Une annonce peut être conservée sans candidature.
+Candidature facultative, associable dès la création de l'annonce ou ultérieurement.
 
-Le suivi d'une candidature peut être engagé lors de la création de l'annonce ou ultérieurement.
+Statuts : À étudier, Envoyée, En cours d'étude, Entretien, Proposition, Acceptée, Refusée par entreprise, Refusée par candidat, Retirée, Sans réponse.
 
-Les états de suivi sont :
-
-- À étudier.
-- Envoyée.
-- En cours d'étude.
-- Entretien.
-- Proposition.
-- Acceptée.
-- Refusée par entreprise.
-- Refusée par candidat.
-- Retirée.
-- Sans réponse.
-
-Les changements de statut alimentent l'historique. Une note facultative permet de préciser leur contexte.
+Historisation des changements avec note facultative.
 
 ## SPEC07 — Échanges et chronologie
 
-Les échanges peuvent être prévus ou réalisés.
+Échanges prévus ou réalisés.
 
-Les types actuellement disponibles sont :
+Types : entretien téléphonique, visioconférence, entretien physique, courriel, relance, autre.
 
-- Entretien téléphonique.
-- Visioconférence.
-- Entretien physique.
-- Courriel.
-- Relance.
-- Autre échange.
+Date obligatoire ; heure, interlocuteur et compte rendu facultatifs.
 
-Chaque échange possède une date, une heure facultative, un interlocuteur facultatif et un compte rendu facultatif.
+Transformation d'un échange prévu en échange réalisé sans duplication.
 
-Un échange prévu peut être transformé en échange réalisé sans duplication.
-
-La chronologie distingue les événements à venir des événements passés et permet de retrouver les dossiers concernés.
+Chronologie distinguant passé et avenir, avec accès aux dossiers associés.
 
 ## SPEC08 — Notes et documents
 
-Les fiches sociétés disposent d'un espace de notes avec mise en forme enrichie.
+Notes enrichies dans les fiches sociétés.
 
-Des documents peuvent être associés aux annonces, notamment les CV transmis, lettres de motivation et documents reçus.
-
-Les données et documents existants doivent être préservés lors des évolutions du logiciel.
+Documents associés aux annonces : CV transmis, lettres de motivation, documents reçus.
 
 ## SPEC09 — Étiquettes
 
-Les étiquettes sont librement créées par l'utilisateur, sans plafond numérique prédéfini.
+Création libre, sans plafond prédéfini. Plusieurs étiquettes par société, réutilisables et visibles sur ses annonces.
 
-Une société peut posséder plusieurs étiquettes.
-
-Les étiquettes existantes sont réutilisables et apparaissent également sur les annonces de la société concernée.
-
-Elles contribuent à la recherche et à l'organisation des informations.
+Recherche et organisation par étiquettes.
 
 ## SPEC10 — Recherche, tri et filtres
 
-La recherche doit faciliter l'accès rapide aux informations.
+- Annonces : recherche par titre, société, étiquettes, texte et échanges ; filtre par statut ; tri par activité récente, publication ou titre.
+- Sociétés : recherche et classement alphabétique.
+- Chronologie : filtres par événement.
 
-Le répertoire des annonces permet notamment de rechercher dans les intitulés, sociétés, étiquettes, textes et échanges.
+## SPEC11 — Préférences
 
-Les annonces peuvent être filtrées selon leur état de suivi et triées par activité récente, date de publication ou titre.
+Préférences conservées côté serveur et disponibles sur tous les appareils.
 
-Les sociétés sont recherchables et présentées par ordre alphabétique.
+Thèmes et ergonomie : voir DESIGN.md.
 
-La chronologie dispose de filtres adaptés aux événements.
+## SPEC12 — Données
 
-## SPEC11 — Paramètres
+Protection contre les doublons.
 
-Corpodex propose un thème clair et un thème sombre.
+Aucune donnée de démonstration lors d'une nouvelle installation.
 
-Les préférences utilisateur doivent être conservées côté serveur afin d'assurer leur disponibilité sur les différents appareils.
+Intégrité, sauvegarde, restauration et préservation des données : voir SECURITY.md et ARCHITECTURE.md.
 
-L'évolution des paramètres doit rester proportionnée aux besoins réels.
+## SPEC13 — Périmètre historique
 
-## SPEC12 — Gestion des données
+Chronos, Constellation, Agenda et Campagnes sont exclus du périmètre cible.
 
-Les données sont enregistrées sur le serveur et restent sous le contrôle de l'utilisateur.
+Les Statistiques avancées sont conservées.
 
-Les mises à jour doivent préserver les informations, documents, associations et historiques existants.
-
-Les mécanismes de sauvegarde, restauration, contrôle d'intégrité et protection contre les doublons doivent être maintenus.
-
-Les nouvelles installations ne doivent contenir aucune donnée de démonstration.
-
-## SPEC13 — Fonctionnalités historiques
-
-Les fonctionnalités de l'ancienne interface restent accessibles par les outils avancés tant qu'aucune décision contraire n'a été validée.
-
-La suppression de Chronos, Constellation, Agenda et Campagnes est validée (D229). Les Statistiques avancées sont à conserver (D230).
-
-Ces décisions définissent les objectifs des travaux à venir et ne signifient pas que les suppressions ont déjà été réalisées. Les données existantes ainsi que la chronologie et les échanges planifiés du Répertoire doivent être préservés.
-
-Les autres fonctionnalités historiques doivent être réexaminées selon leur utilité dans le Répertoire. Leur suppression ou leur réintégration ne peut être décidée unilatéralement.
-
-## Maintenance
-
-Ce document évolue avec les décisions validées par le propriétaire.
-
-Les arbitrages sont historisés dans DECISIONS.md, les travaux à réaliser dans BACKLOG.md et les contrôles de conformité dans TESTS.md.
-
-Toute modification est enregistrée dans LOG.md.
+Les autres fonctionnalités historiques restent accessibles jusqu'à arbitrage contraire.

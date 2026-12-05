@@ -30,7 +30,7 @@ Les actions redondantes et les étapes de navigation inutiles doivent être évi
 
 - Accueil : synthèse visuelle de l'activité.
 - Annonces : liste et fiche détaillée.
-- Sociétés : cartes cliquables et fiches organisées par onglets.
+- Sociétés : cartes intégralement cliquables, sans bouton « Consulter » redondant, et fiches organisées par onglets.
 - Recruteurs : fiches synthétiques et accès aux annonces associées.
 - Chronologie : événements regroupés par date.
 - Formulaires : présentation simple, champs clairement identifiés et informations facultatives distinguées.

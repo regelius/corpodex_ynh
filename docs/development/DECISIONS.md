@@ -21,7 +21,8 @@ Registre consolidé le 5 décembre 2026.
 | Références | Source de référence |
 |---|---|
 | D212–D213 | VISION — Orientation |
-| D214–D215 | SPECIFICATIONS — SPEC02 |
+| D214 | VISION — Orientation |
+| D215 | SPECIFICATIONS — SPEC02 |
 | D216–D217 | SPECIFICATIONS — SPEC03 |
 | D218 | SPECIFICATIONS — SPEC09 |
 | D219 | SPECIFICATIONS — SPEC02 |
