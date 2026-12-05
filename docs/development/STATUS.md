@@ -11,7 +11,7 @@ Actualisation : 5 décembre 2026.
 
 ## Chantier actuel
 
-Référentiel documentaire finalisé et validé (14 documents). Aucun chantier applicatif engagé.
+Référentiel documentaire finalisé et validé (14 documents). Prochaine version enrichie selon ROADMAP.md ; lancement différé à la demande du propriétaire. Aucun chantier applicatif engagé.
 
 Aucune modification applicative depuis la v0.2.1.
 
@@ -23,4 +23,4 @@ Qualifications restantes : voir BACKLOG.md.
 
 ## Point de reprise
 
-Définir et soumettre à validation le périmètre de la prochaine version selon ROADMAP.md.
+Attendre l'instruction explicite de lancement du propriétaire ; confirmer le périmètre et le numéro selon ROADMAP.md, les modalités de sécurité restant à arbitrer selon SEC03 et les moyens de livraison selon AGENTS.md.

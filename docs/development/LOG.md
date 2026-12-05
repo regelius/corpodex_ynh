@@ -13,6 +13,8 @@
 | 2026-12-05 | STATUS.md | Clôture du chantier documentaire ; point de reprise actualisé. |
 | 2026-12-05 | INDEX.md, CHANGELOG.md, src/README.md | Archivage sélectif validé de six fichiers historiques ; renvois immuables et manifeste actualisés, sans modification applicative. |
 
+| 2026-12-05 | SPECIFICATIONS.md, DESIGN.md, SECURITY.md, DECISIONS.md, BACKLOG.md, ROADMAP.md, STATUS.md | Enregistrement des demandes D233–D236 / FCT-006 à FCT-009 et report du lancement à l'instruction explicite du propriétaire ; aucune modification applicative. |
+
 ## Maintenance
 
 Enregistrer les modifications documentaires significatives sans reproduire leur contenu.

@@ -16,6 +16,13 @@ Contrôles d'accès côté serveur. Protection contre les injections, CSRF, cont
 
 Contrôles et confirmations des opérations sensibles. Aucune confiance dans l'identité transmise par YunoHost.
 
+Évolutions demandées le 5 décembre 2026 pour la prochaine version :
+
+- Page de connexion : case à cocher « Se souvenir de moi » pour éviter la déconnexion automatique pour inactivité lorsqu'elle est cochée.
+- Paramètres : durée d'inactivité avant déconnexion, au choix 1, 2, 3 ou 6 heures, ou « Jamais » (pas de déconnexion pour inactivité).
+
+Ces demandes concernent l'expiration pour inactivité, pas la suppression de la déconnexion volontaire ni de la révocation des sessions. Les modalités de persistance et d'expiration maximale des sessions, la valeur par défaut et les éventuels arbitrages de sécurité restent à préciser avant implémentation ; conserver les protections non concernées.
+
 ## SEC04 — Confidentialité
 
 Aucune télémétrie ni transmission externe non autorisée. Communications externes identifiées et sécurisées.

@@ -89,7 +89,7 @@ Recherche et organisation par étiquettes.
 
 Préférences conservées côté serveur et disponibles sur tous les appareils.
 
-Thèmes et ergonomie : voir DESIGN.md.
+Créer une page de paramètres regroupant les préférences graphiques (voir DESIGN.md) et le réglage de déconnexion pour inactivité (voir SECURITY.md — SEC03).
 
 ## SPEC12 — Données
 
@@ -105,4 +105,4 @@ Chronos, Constellation, Agenda et Campagnes sont exclus du périmètre cible.
 
 Les Statistiques avancées sont conservées.
 
-Les autres fonctionnalités historiques restent accessibles jusqu'à arbitrage contraire.
+Supprimer entièrement l'ancienne interface du Bureau, y compris son accès depuis les outils avancés. Les autres fonctionnalités historiques restent conservées jusqu'à arbitrage contraire et doivent rester accessibles dans l'interface actuelle lorsqu'elles sont concernées. Le retrait de l'ancienne interface ne constitue pas une autorisation de supprimer des données.

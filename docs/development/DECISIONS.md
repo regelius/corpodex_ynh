@@ -33,6 +33,10 @@ Registre consolidé le 5 décembre 2026.
 | D229–D230 | SPECIFICATIONS — SPEC13 |
 | D231 | AGENTS — Documentation |
 | D232 (05/12/2026) | INDEX — Référentiel ; réorganisation documentaire en application de D231 |
+| D233 (05/12/2026) | SECURITY — SEC03 ; connexion, demande du propriétaire (active) |
+| D234 (05/12/2026) | SPECIFICATIONS — SPEC13 ; retrait de l'interface historique, précision de D229–D230 (active) |
+| D235 (05/12/2026) | SPECIFICATIONS — SPEC11 ; DESIGN — Identité graphique (active) |
+| D236 (05/12/2026) | SECURITY — SEC03 ; réglage d'inactivité (active) |
 
 ## Maintenance
 

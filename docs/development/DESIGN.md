@@ -4,6 +4,8 @@
 
 Thèmes clair et sombre, nuances de vert sur fonds clairs ou bleu nuit.
 
+La page de paramètres (SPEC11) comporte deux sélecteurs distincts : thème et couleur d'accentuation.
+
 Palette, composants et couleurs de statut homogènes. Hiérarchisation visuelle, lisibilité et absence d'effets superflus.
 
 ## Ergonomie
