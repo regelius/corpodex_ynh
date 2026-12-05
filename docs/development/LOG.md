@@ -20,3 +20,4 @@
 | 2026-12-05 | `SPECIFICATIONS.md`, `DESIGN.md`, `DECISIONS.md` | Publication des spécifications condensées et de SPEC13 corrigée ; transfert de la règle des cartes sociétés vers DESIGN, mise à jour du renvoi D214. |
 | 2026-12-05 | `DESIGN.md` | Publication du référentiel graphique condensé validé ; conservation des exigences ergonomiques et des références actives. |
 | 2026-12-05 | `ARCHITECTURE.md` | Publication du référentiel architectural condensé validé ; conservation du socle, de la structure, des répertoires et du modèle de données. |
+| 2026-12-05 | `SECURITY.md` | Publication du référentiel de sécurité condensé validé ; renvois vers les documents de référence et conservation du suivi des audits. |
