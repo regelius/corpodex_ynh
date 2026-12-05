@@ -26,3 +26,4 @@
 | 2026-12-05 | `STATUS.md` | Création de la photographie du chantier validée ; version applicative de référence, état, blocages et point de reprise. |
 | 2026-12-05 | `CHANGELOG.md`, `STATUS.md` | Création de l'historique applicatif validé des trois versions publiées ; références vers les recueils existants et actualisation du point de reprise. |
 | 2026-12-05 | `AGENTS.md`, `INDEX.md`, `BACKLOG.md`, `ROADMAP.md`, `SECURITY.md`, `STATUS.md`, `DECISIONS.md` | D232 : refus de créer TESTS.md validé par le propriétaire ; renvois actualisés vers les dossiers de qualification et RELEASE.md. Obligations de tests et conservation des preuves maintenues. |
+| 2026-12-05 | `RELEASE.md`, `STATUS.md` | Publication de la procédure de livraison validée et actualisation du point de reprise. |

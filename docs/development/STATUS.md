@@ -23,6 +23,6 @@ Qualifications restantes : voir BACKLOG.md.
 
 ## Point de reprise
 
-Finaliser RELEASE.md et LOG.md.
+Finaliser LOG.md.
 
 Reprendre ensuite le développement selon ROADMAP.md, après validation du périmètre de la prochaine version.
