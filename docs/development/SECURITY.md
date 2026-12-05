@@ -46,7 +46,7 @@ Une absence de vulnérabilité détectée ne constitue pas une garantie de sécu
 
 Identifiant SEC-xxx, version concernée, gravité, composant, statut et version corrective.
 
-Corrections suivies dans BACKLOG.md ; preuves dans TESTS.md.
+Corrections suivies dans BACKLOG.md ; preuves dans les dossiers de qualification par version.
 
 Ne jamais publier de détails exploitables concernant une vulnérabilité non corrigée.
 

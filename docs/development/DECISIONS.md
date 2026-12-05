@@ -32,6 +32,7 @@ Registre consolidé le 5 décembre 2026.
 | D228 | SECURITY — SEC07 |
 | D229–D230 | SPECIFICATIONS — SPEC13 |
 | D231 | AGENTS — Documentation |
+| D232 (05/12/2026) | INDEX — Référentiel ; réorganisation documentaire en application de D231 |
 
 ## Maintenance
 

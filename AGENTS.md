@@ -88,11 +88,10 @@ L'agent maintient les documents concernés dans `docs/development/` :
 | ROADMAP | Planification ; vérification à chaque livraison |
 | STATUS | Versions publiée et installée connue, chantier, blocages et reprise |
 | CHANGELOG | Historique fonctionnel et technique de chaque version |
-| TESTS | Critères, contrôles, résultats, anomalies, validations et preuves |
 | RELEASE | Construction, compilation, intégrité, publication et installation |
 | LOG | Toute modification documentaire de référence, sauf LOG lui-même |
 
-Actualiser STATUS aux étapes significatives, lors des blocages et des livraisons. Actualiser CHANGELOG, TESTS et RELEASE à chaque livraison.
+Actualiser STATUS aux étapes significatives, lors des blocages et des livraisons. Actualiser CHANGELOG et RELEASE à chaque livraison. Conserver les critères, résultats, validations et preuves dans les recueils de développement et les dossiers de qualification par version.
 
 Préserver les anciennes décisions et identifier leurs remplacements. Conserver les archives et preuves sans duplication.
 

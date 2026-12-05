@@ -41,4 +41,4 @@ Toute demande significative est enregistrée, sans multiplication des micro-tâc
 L'inscription ne vaut pas autorisation. La clôture nécessite validation.
 
 Ordonnancement : ROADMAP.md.
-Résultats de qualification : TESTS.md.
+Résultats de qualification : dossiers de qualification par version.

@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | Simplification | FCT-001 à FCT-005 |
 | 2 | Consolidation fonctionnelle | Anomalies et améliorations validées |
-| 3 | Qualification finale | QUAL-001 à QUAL-004, TECH-001 et TECH-002, TESTS.md |
+| 3 | Qualification finale | QUAL-001 à QUAL-004, TECH-001 et TECH-002, RELEASE.md |
 | 4 | Publication v1.0.0 | RELEASE.md |
 
 ## Versions planifiées

@@ -20,7 +20,6 @@ Lire AGENTS.md et STATUS.md, puis les documents nécessaires à la demande. Évi
 | ROADMAP | Planification |
 | STATUS | État actuel et reprise |
 | CHANGELOG | Historique applicatif |
-| TESTS | Qualification et recette |
 | RELEASE | Construction et livraison |
 | LOG | Historique documentaire |
 
