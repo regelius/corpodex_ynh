@@ -11,18 +11,16 @@ Actualisation : 5 décembre 2026.
 
 ## Chantier actuel
 
-Finalisation du référentiel documentaire.
+Référentiel documentaire finalisé et validé (14 documents). Aucun chantier applicatif engagé.
 
 Aucune modification applicative depuis la v0.2.1.
 
 ## Blocages
 
-Aucun blocage identifié sur le chantier documentaire.
+Aucun blocage documentaire identifié.
 
 Qualifications restantes : voir BACKLOG.md.
 
 ## Point de reprise
 
-Finaliser LOG.md.
-
-Reprendre ensuite le développement selon ROADMAP.md, après validation du périmètre de la prochaine version.
+Définir et soumettre à validation le périmètre de la prochaine version selon ROADMAP.md.
