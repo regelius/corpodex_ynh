@@ -18,3 +18,4 @@
 | 2026-12-05 | `AGENTS.md`, `DECISIONS.md` | Ajout de la règle de non-duplication validée par le propriétaire ; référence D231. |
 | 2026-12-05 | `DECISIONS.md` | Publication du registre condensé validé : renvois vers les documents de référence, conservation intégrale des arbitrages dans l'historique Git. |
 | 2026-12-05 | `SPECIFICATIONS.md`, `DESIGN.md`, `DECISIONS.md` | Publication des spécifications condensées et de SPEC13 corrigée ; transfert de la règle des cartes sociétés vers DESIGN, mise à jour du renvoi D214. |
+| 2026-12-05 | `DESIGN.md` | Publication du référentiel graphique condensé validé ; conservation des exigences ergonomiques et des références actives. |
