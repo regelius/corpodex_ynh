@@ -11,6 +11,7 @@
 | Date | Documents modifiés | Objet ou référence |
 |---|---|---|
 | 2026-12-05 | STATUS.md | Clôture du chantier documentaire ; point de reprise actualisé. |
+| 2026-12-05 | INDEX.md, CHANGELOG.md, src/README.md | Archivage sélectif validé de six fichiers historiques ; renvois immuables et manifeste actualisés, sans modification applicative. |
 
 ## Maintenance
 

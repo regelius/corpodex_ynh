@@ -24,7 +24,7 @@
 - Unification des sources et du packaging.
 - Prévalidation des binaires avant mise à jour.
 
-[Recueil de développement](../Corpodex_v0.1.1_Recueil_developpement.pdf)
+[Recueil de développement archivé](https://github.com/regelius/corpodex_ynh/blob/b1d479addd98b9dfd842f847b2fe936a31726b49/docs/Corpodex_v0.1.1_Recueil_developpement.pdf)
 
 ## Historique antérieur
 
