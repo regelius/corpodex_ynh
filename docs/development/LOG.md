@@ -16,3 +16,4 @@
 | 2026-12-05 | `INDEX.md` | Publication de l'index condensé validé ; retrait de la matrice redondante et des statuts temporaires, maintien des références documentaires. |
 | 2026-12-05 | `VISION.md` | Publication de la vision condensée validée ; maintien de la raison d'être, des orientations, du périmètre et de l'objectif v1.0.0. |
 | 2026-12-05 | `AGENTS.md`, `DECISIONS.md` | Ajout de la règle de non-duplication validée par le propriétaire ; référence D231. |
+| 2026-12-05 | `DECISIONS.md` | Publication du registre condensé validé : renvois vers les documents de référence, conservation intégrale des arbitrages dans l'historique Git. |
