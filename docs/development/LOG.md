@@ -24,3 +24,4 @@
 | 2026-12-05 | `BACKLOG.md` | Publication du registre condensé validé ; conservation des onze références et de leurs statuts, renvois vers SPEC13, SPEC11 et SEC07. |
 | 2026-12-05 | `ROADMAP.md` | Publication de la feuille de route condensée validée ; maintien des quatre phases et renvois vers le backlog et les procédures. |
 | 2026-12-05 | `STATUS.md` | Création de la photographie du chantier validée ; version applicative de référence, état, blocages et point de reprise. |
+| 2026-12-05 | `CHANGELOG.md`, `STATUS.md` | Création de l'historique applicatif validé des trois versions publiées ; références vers les recueils existants et actualisation du point de reprise. |
