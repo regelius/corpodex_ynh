@@ -21,3 +21,4 @@
 | 2026-12-05 | `DESIGN.md` | Publication du référentiel graphique condensé validé ; conservation des exigences ergonomiques et des références actives. |
 | 2026-12-05 | `ARCHITECTURE.md` | Publication du référentiel architectural condensé validé ; conservation du socle, de la structure, des répertoires et du modèle de données. |
 | 2026-12-05 | `SECURITY.md` | Publication du référentiel de sécurité condensé validé ; renvois vers les documents de référence et conservation du suivi des audits. |
+| 2026-12-05 | `BACKLOG.md` | Publication du registre condensé validé ; conservation des onze références et de leurs statuts, renvois vers SPEC13, SPEC11 et SEC07. |
