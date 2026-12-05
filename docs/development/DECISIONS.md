@@ -46,6 +46,7 @@ Registre consolidé et validé par le propriétaire le 5 décembre 2026. Cette d
 | D228 | Audit exhaustif avant la qualification finale de la v1.0.0 et en cas d'évolution majeure affectant la sécurité ; contrôles proportionnés aux modifications pour les versions intermédiaires (SEC07). | Active |
 | D229 | Suppression des modules historiques Chronos, Constellation, Agenda et Campagnes (FCT-001 à FCT-004), validée le 5 décembre 2026. | Active |
 | D230 | Conservation des Statistiques avancées (FCT-005), validée le 5 décembre 2026. | Active |
+| D231 | [AGENTS.md, §6 — règle documentaire](../../AGENTS.md#6-documentation), validée le 5 décembre 2026. | Active |
 
 Les spécifications détaillées sont conservées dans les documents de référence correspondants. Voir également [VISION.md](VISION.md), [AGENTS.md](../../AGENTS.md) et [README.md](../../README.md).
 

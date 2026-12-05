@@ -71,6 +71,8 @@ Toute correction applicative d'une version publiée nécessite une nouvelle vers
 
 ## 6. Documentation
 
+Chaque information possède un document de référence unique. Toute duplication entre documents est proscrite. Lorsqu'une information concerne plusieurs documents, utiliser un renvoi vers sa source de référence plutôt que reproduire son contenu.
+
 L'agent maintient les documents concernés dans `docs/development/` :
 
 | Document | Actualisation |
